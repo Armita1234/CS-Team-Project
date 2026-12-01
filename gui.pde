@@ -80,7 +80,7 @@ public void complete_click(GButton source, GEvent event) { //_CODE_:complete:923
     };
     
     Product newProduct = new Product(pName, pCost, sPrice, initStock, sliderValues); //Creates the product
-    allStores[2].addProduct(pName, pCost, sPrice, initStock); //Puts the product in the store
+    allStores[2].addProduct(pName, pCost, sPrice, initStock, sliderValues); //Puts the product in the store
     println("made", pName, "costs", pCost, "to buy, ", sPrice, "to make, has ", initStock);
 
   }

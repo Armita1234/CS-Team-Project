@@ -1,4 +1,4 @@
-class Product {
+static class Product {
   //Fields
   String name;
   float purchaseCost;
@@ -27,9 +27,26 @@ class Product {
     return this.niches[values];
   }
   
-  void drawMe(float x, float y) {
-    fill(0);
-    textSize(10);
-    text(name, x, y);
+  //void drawMe(float x, float y) {
+  //  fill(0);
+  //  textSize(10);
+  //  text(name, x, y);
+  //}
+  
+  static int[] getNicheAverage(ArrayList<Product> products) {
+    int[] nicheAverage = new int[7];
+    
+    for(int i = 0; i < 7; i++) { //Goes through all the niches
+      float nicheValue = 0;
+      
+      for(Product category : products) {
+        nicheValue += category.getNicheValues(i);
+      }      
+      
+      nicheAverage[i] = int(nicheValue / products.size());
+    }
+    
+    return nicheAverage;
   }
+               
 }

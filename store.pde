@@ -25,8 +25,14 @@ class Store {
 
   float storeWidth = 187.5;
   float storeHeight = 100;
-
+  ArrayList<Product> products;
+  Patch[] patches;
+  
   Store(String name, float x, float y, int slot, boolean isMainStore) {
+    this(name, x, y, slot, isMainStore, 0, 0, 0, 0, 0, 0, 0);
+  }
+  
+  Store(String name, float x, float y, int slot, boolean isMainStore, int n1, int n2, int n3, int n4, int n5, int n6, int n7) {
     
     this.name = name;
     this.x = x;
@@ -34,7 +40,13 @@ class Store {
     this.slot = slot;
     this.isMainStore = isMainStore;
     
-        
+   this.products = new ArrayList<Product>();
+    
+    int[] tempNiches = {n1,n2,n3,n4,n5,n6,n7};
+    this.niches = new int[7];
+    for (int i = 0; i < 7; i++) 
+      this.niches[i] = tempNiches[i];
+
     revenue = 0;
     costOfGoodsSold = 0;
     netProfit = 0;
@@ -45,6 +57,45 @@ class Store {
       }
       
     }
+    
+      //Fill in patches
+    this.patches = new Patch[14];
+    if (this.slot < 4) {
+      this.patches[0] = new Patch(this.x+50, this.y+68, 20, 10);
+      this.patches[1] = new Patch(this.x+20, this.y+63, 13, 10);
+      this.patches[2] = new Patch(this.x+14, this.y+44, 4, 18);
+      this.patches[3] = new Patch(this.x+30,this.y+32, 4, 12);
+      this.patches[4] = new Patch(this.x+25, this.y+16, 8, 10);
+      this.patches[5] = new Patch(this.x+36, this.y+14, 15, 4);
+      this.patches[6] = new Patch(this.x+60, this.y+16, 10, 10);
+      this.patches[7] = new Patch(this.x+50, this.y+44, 4, 13);
+      this.patches[8] = new Patch(this.x+66, this.y+32, 4, 12);
+      this.patches[9] = new Patch(this.x+70, this.y+14, 18, 4);
+      this.patches[10] = new Patch(this.x+90, this.y+16, 10,10);
+      this.patches[11] = new Patch(this.x+102, this.y+28, 4, 16);
+      this.patches[12] = new Patch(this.x+90, this.y+47, 10, 5);
+      this.patches[13] = new Patch(this.x+75, this.y+59, 10, 5);
+    }
+    
+    
+    else {
+      this.patches[0] = new Patch(this.x+50, this.y+2, 20, 10);
+      this.patches[1] = new Patch(this.x+20, this.y+7, 13, 10);
+      this.patches[2] = new Patch(this.x+14, this.y+18, 4, 18);
+      this.patches[3] = new Patch(this.x+30,this.y+36, 4, 12);
+      this.patches[4] = new Patch(this.x+25, this.y+54, 8, 10);
+      this.patches[5] = new Patch(this.x+36, this.y+62, 15, 4);
+      this.patches[6] = new Patch(this.x+60, this.y+54, 10, 10);
+      this.patches[7] = new Patch(this.x+50, this.y+23, 4, 13);
+      this.patches[8] = new Patch(this.x+66, this.y+36, 4, 12);
+      this.patches[9] = new Patch(this.x+70, this.y+62, 18, 4);
+      this.patches[10] = new Patch(this.x+90, this.y+54, 10,10);
+      this.patches[11] = new Patch(this.x+102, this.y+36, 4, 16);
+      this.patches[12] = new Patch(this.x+90, this.y+28, 10, 5);
+      this.patches[13] = new Patch(this.x+75, this.y+16, 10, 5);
+    }
+    
+
   }
 
   void drawStores() {
@@ -90,7 +141,7 @@ class Store {
     }
   }
 
-  void addProduct(String productName, float purchaseCost, float salePrice, int quantity) {
+  void addProduct(String productName, float purchaseCost, float salePrice, int quantity, int[] nicheValues) {
     if (isMainStore && numberOfProducts < 7) {
       
       productNames[numberOfProducts] = productName;
@@ -99,6 +150,12 @@ class Store {
       stock[numberOfProducts] = quantity;
       quantitySold[numberOfProducts] = 0;
       numberOfProducts++;
+      
+      Product newProduct = new Product(productName, purchaseCost, salePrice, quantity, nicheValues);
+      products.add(newProduct);
+      this.niches = Product.getNicheAverage(this.products);
+      
+      printArray(this.niches); //This is a debug check - remove if you'd like
     }
   }
  
@@ -147,6 +204,14 @@ class Store {
     background(235);
 
       drawProfitPanel();
+      
+        //Patches if selected
+    if (drawPatches) {
+      for (Patch p : this.patches)
+        p.drawMe();
+    }
+    
+
     }
     
 

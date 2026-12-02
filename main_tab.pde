@@ -56,7 +56,37 @@ void draw() {
     for (int i = 0; i < allStores.length; i++) {
       allStores[i].drawStores();
     }
+    
+     
+  //Customer stuff
+  if (allCustomers.size() < 20)
+    allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), randomGaussian()*sdInc+avgInc, randomGaussian()*sdRes+avgRes, round(random(0,1))*500, random(100,200), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10))));
+    
+  for (int i = allCustomers.size()-1; i >= 0; i--) { //There was a concurrentModificationException when I tried looping through it normally. Gemini told me it was because allCustomers can be modified inside the loop, so we should loop backwards
+    Customer c = allCustomers.get(i);
+    c.timeLeft--;
+    
+    if (c.timeLeft <= 1) {   //Out of time
+      if (c.x >= 250)
+        c.destinations.add(new PVector(500,random(100,200),1));
+      else
+        c.destinations.add(new PVector(0,random(100,200),1));
+    }
+    
+    
+    
+    
+    c.drawMe();
+    c.move();
+    
   }
+
+  }
+  
+
+ 
+
+ 
 }
 
 void mousePressed() {

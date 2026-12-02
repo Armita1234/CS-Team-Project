@@ -27,11 +27,15 @@ class Store {
   float storeHeight = 100;
   ArrayList<Product> products;
   Patch[] patches;
+<<<<<<< Updated upstream
   
   Store(String name, float x, float y, int slot, boolean isMainStore) {
     this(name, x, y, slot, isMainStore, 0, 0, 0, 0, 0, 0, 0);
   }
   
+=======
+
+>>>>>>> Stashed changes
   Store(String name, float x, float y, int slot, boolean isMainStore, int n1, int n2, int n3, int n4, int n5, int n6, int n7) {
     
     this.name = name;

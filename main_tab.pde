@@ -8,6 +8,17 @@ GPanel openProductPanel;
 Store[] allStores = new Store[8];
 boolean mainStoreOpen = false;
 
+<<<<<<< Updated upstream
+=======
+import g4p_controls.*;
+
+int numProducts = 1;
+ArrayList<GPanel> productPanels = new ArrayList<GPanel>();  //Using arraylist because it has indexOf method
+GPanel openProductPanel;
+
+
+
+>>>>>>> Stashed changes
 ArrayList<Customer> allCustomers = new ArrayList<Customer>();
 PVector[] storeCorners = {new PVector(10,10), new PVector(130,10), new PVector(250,10), new PVector(370,10), new PVector(10,210), new PVector(130,210), new PVector(250,210), new PVector(370,210)};
 boolean drawPatches = true;
@@ -21,6 +32,10 @@ float avgRes = 50;
 float sdRes = 10;
 
 
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
 void setup() {
   size(750, 450);
   createGUI();
@@ -32,13 +47,7 @@ void setup() {
     float storeX = col * 187.5;
     float storeY = row * 350;
 
-    allStores[i] = new Store(
-      "Store " + (i + 1),
-      storeX,
-      storeY,
-      i,
-      i == 2
-    );
+    allStores[i] = new Store( "Store " + (i + 1), storeX, storeY, i, i == 2, 1, 2, 3, 4, 5, 6, 7);
   }
 }
 

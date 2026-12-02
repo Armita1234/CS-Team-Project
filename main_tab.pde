@@ -8,17 +8,11 @@ GPanel openProductPanel;
 Store[] allStores = new Store[8];
 boolean mainStoreOpen = false;
 
-<<<<<<< Updated upstream
-=======
-import g4p_controls.*;
-
-int numProducts = 1;
-ArrayList<GPanel> productPanels = new ArrayList<GPanel>();  //Using arraylist because it has indexOf method
-GPanel openProductPanel;
 
 
 
->>>>>>> Stashed changes
+
+//>>>>>>> Stashed changes
 ArrayList<Customer> allCustomers = new ArrayList<Customer>();
 PVector[] storeCorners = {new PVector(10,10), new PVector(130,10), new PVector(250,10), new PVector(370,10), new PVector(10,210), new PVector(130,210), new PVector(250,210), new PVector(370,210)};
 boolean drawPatches = true;
@@ -32,10 +26,10 @@ float avgRes = 50;
 float sdRes = 10;
 
 
-<<<<<<< Updated upstream
-=======
+//<<<<<<< Updated upstream
+//=======
 
->>>>>>> Stashed changes
+//>>>>>>> Stashed changes
 void setup() {
   size(750, 450);
   createGUI();
@@ -69,7 +63,7 @@ void draw() {
      
   //Customer stuff
   if (allCustomers.size() < 20)
-    allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), randomGaussian()*sdInc+avgInc, randomGaussian()*sdRes+avgRes, round(random(0,1))*500, random(100,200), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10))));
+    allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), randomGaussian()*sdInc+avgInc, randomGaussian()*sdRes+avgRes, round(random(0,1))*750, random(100,200), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10))));
     
   for (int i = allCustomers.size()-1; i >= 0; i--) { //There was a concurrentModificationException when I tried looping through it normally. Gemini told me it was because allCustomers can be modified inside the loop, so we should loop backwards
     Customer c = allCustomers.get(i);

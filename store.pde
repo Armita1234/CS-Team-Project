@@ -27,15 +27,15 @@ class Store {
   float storeHeight = 100;
   ArrayList<Product> products;
   Patch[] patches;
-<<<<<<< Updated upstream
+//<<<<<<< Updated upstream
   
   Store(String name, float x, float y, int slot, boolean isMainStore) {
     this(name, x, y, slot, isMainStore, 0, 0, 0, 0, 0, 0, 0);
   }
   
-=======
+//=======
 
->>>>>>> Stashed changes
+//>>>>>>> Stashed changes
   Store(String name, float x, float y, int slot, boolean isMainStore, int n1, int n2, int n3, int n4, int n5, int n6, int n7) {
     
     this.name = name;
@@ -220,40 +220,40 @@ class Store {
     
 
   
-void drawProfitPanel() {
-  fill(235);
-  stroke(80);
-  rect(width - 250, 0, 250, height);
-
-  fill(0);
-  textAlign(LEFT);
-  textSize(20);
-  text("STORE FINANCES", width - 235, 35);
-
-  calculateNetProfit();
+  void drawProfitPanel() {
+    fill(235);
+    stroke(80);
+    rect(width - 250, 0, 250, height);
   
-  textSize(14);
-  text("Revenue: $" + nf(revenue, 0, 2), width - 235, 75);
-
-  text("Product Costs: $" + nf(costOfGoodsSold, 0, 2), width - 235, 105);
-
-  text("Net Profit: $" + nf(netProfit, 0, 2), width - 235, 135);
-
-  line(width - 235, 155, width - 15, 155);
-
-  textSize(17);
-  text("PRODUCT INFORMATION", width - 235, 185);
-
-  textSize(12);
-
-  for (int i = 0; i < numberOfProducts; i++) {
-    int productY = 220 + i * 38;
-
-    text(productNames[i], width - 235, productY);
-
-    text("Stock: " + stock[i] + "   Sold: " + quantitySold[i], width - 235, productY + 15);
-
-    text("Profit per item: $" + nf(salePrices[i] - purchaseCosts[i], 0, 2), width - 235, productY + 30);
+    fill(0);
+    textAlign(LEFT);
+    textSize(20);
+    text("STORE FINANCES", width - 235, 35);
+  
+    calculateNetProfit();
+    
+    textSize(14);
+    text("Revenue: $" + nf(revenue, 0, 2), width - 235, 75);
+  
+    text("Product Costs: $" + nf(costOfGoodsSold, 0, 2), width - 235, 105);
+  
+    text("Net Profit: $" + nf(netProfit, 0, 2), width - 235, 135);
+  
+    line(width - 235, 155, width - 15, 155);
+  
+    textSize(17);
+    text("PRODUCT INFORMATION", width - 235, 185);
+  
+    textSize(12);
+  
+    for (int i = 0; i < numberOfProducts; i++) {
+      int productY = 220 + i * 38;
+  
+      text(productNames[i], width - 235, productY);
+  
+      text("Stock: " + stock[i] + "   Sold: " + quantitySold[i], width - 235, productY + 15);
+  
+      text("Profit per item: $" + nf(salePrices[i] - purchaseCosts[i], 0, 2), width - 235, productY + 30);
+    }
   }
-}
 }

@@ -63,7 +63,7 @@ class Customer {
     }
     
     
-    for (int i = 0; i<7; i++) {  //Bro I actually hate processing so much. There is no indexOf for arrays, so I have to manually code it
+    for (int i = 0; i<8; i++) {  //Bro I actually hate processing so much. There is no indexOf for arrays, so I have to manually code it
       
       int indexOfHighestRemainingScore = -1;
       int highestScoreSoFar = 0;
@@ -316,6 +316,12 @@ class Customer {
     
     
   } // End of move
- 
+  
+  
+  
+  
+  
+  
+  
   
 } //End of customer class

@@ -125,6 +125,12 @@ class Store {
       textSize(11);
       text("YOUR STORE", x + storeWidth/2, y + 60);
     }
+    
+    //Patches if selected
+    if (drawPatches) {
+      for (Patch p : this.patches)
+        p.drawMe();
+    }
   }
 
   boolean contains(float mx, float my) {
@@ -159,7 +165,7 @@ class Store {
       products.add(newProduct);
       this.niches = Product.getNicheAverage(this.products);
       
-      printArray(this.niches); //This is a debug check - remove if you'd like
+      printArray(this.niches); //This is a debug check -  remove if you'd like
     }
   }
  
@@ -207,16 +213,9 @@ class Store {
     
     background(235);
 
-      drawProfitPanel();
+    drawProfitPanel();
       
-        //Patches if selected
-    if (drawPatches) {
-      for (Patch p : this.patches)
-        p.drawMe();
-    }
-    
-
-    }
+  }
     
 
   

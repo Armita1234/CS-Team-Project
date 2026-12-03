@@ -116,6 +116,53 @@ class Store {
     
     rect(x, y, storeWidth, storeHeight);
     
+    
+    //Draw layout if we want to
+    if (showLayouts) {
+      
+      //Checkout
+      fill(255,255,0);
+      strokeWeight(1);
+      if (this.slot < 4)
+        rect(this.x+91.5,this.y+63,26,15);
+      else
+        rect(this.x+91.5,this.y+2,26,15);
+      
+      
+      //Shelves are 12 wide
+      fill(180,180,255);
+      
+      if (this.slot < 4) {
+        rect(this.x, this.y+15, 12, 50);
+        rect(this.x+36, this.y+30, 12, 30);
+        rect(this.x+72, this.y+30, 12, 20);
+        rect(this.x+18, this.y, 40, 12);
+        rect(this.x+62, this.y, 40, 12);
+        rect(this.x+108, this.y+15, 12,35);
+        
+      }
+      
+      else {
+        rect(this.x, this.y+15, 12, 50);       //Shelf a
+        rect(this.x+36, this.y+20, 12, 30);    //Shelf b
+        rect(this.x+72, this.y+30, 12, 20);    //Shelf f
+        rect(this.x+18, this.y+68, 40, 12);    //Shelf c
+        rect(this.x+62, this.y+68, 40, 12);    //Shelf d
+        rect(this.x+108, this.y+30, 12,35);    //Shelf e
+      }
+      
+    } // end of if showing layouts
+    
+    
+    
+    //Patches if selected
+    if (drawPatches) {
+      for (Patch p : this.patches)
+        p.drawMe();
+    }
+    
+    
+    //Text
     fill(0);
     textAlign(CENTER);
     textSize(13);
@@ -126,12 +173,9 @@ class Store {
       text("YOUR STORE", x + storeWidth/2, y + 60);
     }
     
-    //Patches if selected
-    if (drawPatches) {
-      for (Patch p : this.patches)
-        p.drawMe();
-    }
-  }
+    
+    
+  } //End of drawStores
 
   boolean contains(float mx, float my) {
     return mx >= x && mx <= x + storeWidth && my >= y && my <= y + storeHeight;

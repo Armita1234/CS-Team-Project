@@ -32,7 +32,7 @@ float sdRes = 10;
 
 //>>>>>>> Stashed changes
 void setup() {
-  size(750, 450);
+  size(1050, 450);
   createGUI();
   
   //Open product menu if we start in expanded

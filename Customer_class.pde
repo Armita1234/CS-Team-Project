@@ -40,12 +40,12 @@ class Customer {
     
     this.interests = new int[7];
     this.interests[0] = i1;
-    this.interests[1] = i1;
-    this.interests[2] = i1;
-    this.interests[3] = i1;
-    this.interests[4] = i1;
-    this.interests[5] = i1;
-    this.interests[6] = i1;
+    this.interests[1] = i2;
+    this.interests[2] = i3;
+    this.interests[3] = i4;
+    this.interests[4] = i5;
+    this.interests[5] = i6;
+    this.interests[6] = i7;
     
     
     //Evaluate stores to create preferences

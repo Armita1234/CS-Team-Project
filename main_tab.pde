@@ -15,7 +15,7 @@ boolean mainStoreOpen = false;
 //>>>>>>> Stashed changes
 ArrayList<Customer> allCustomers = new ArrayList<Customer>();
 PVector[] storeCorners = {new PVector(10,10), new PVector(130,10), new PVector(250,10), new PVector(370,10), new PVector(10,210), new PVector(130,210), new PVector(250,210), new PVector(370,210)};
-boolean drawPatches = true;
+boolean drawPatches = false;
 
 
 float avgAge = 28;

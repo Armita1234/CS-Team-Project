@@ -8,6 +8,11 @@ GPanel openProductPanel;
 Store[] allStores = new Store[8];
 boolean mainStoreOpen = false;
 
+
+
+
+
+//>>>>>>> Stashed changes
 ArrayList<Customer> allCustomers = new ArrayList<Customer>();
 PVector[] storeCorners = {new PVector(10,10), new PVector(130,10), new PVector(250,10), new PVector(370,10), new PVector(10,210), new PVector(130,210), new PVector(250,210), new PVector(370,210)};
 boolean drawPatches = true;
@@ -21,6 +26,10 @@ float avgRes = 50;
 float sdRes = 10;
 
 
+//<<<<<<< Updated upstream
+//=======
+
+//>>>>>>> Stashed changes
 void setup() {
   size(750, 450);
   createGUI();
@@ -32,13 +41,7 @@ void setup() {
     float storeX = col * 187.5;
     float storeY = row * 350;
 
-    allStores[i] = new Store(
-      "Store " + (i + 1),
-      storeX,
-      storeY,
-      i,
-      i == 2
-    );
+    allStores[i] = new Store( "Store " + (i + 1), storeX, storeY, i, i == 2, 1, 2, 3, 4, 5, 6, 7);
   }
 }
 
@@ -56,7 +59,37 @@ void draw() {
     for (int i = 0; i < allStores.length; i++) {
       allStores[i].drawStores();
     }
+    
+     
+  //Customer stuff
+  if (allCustomers.size() < 20)
+    allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), randomGaussian()*sdInc+avgInc, randomGaussian()*sdRes+avgRes, round(random(0,1))*750, random(100,200), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10))));
+    
+  for (int i = allCustomers.size()-1; i >= 0; i--) { //There was a concurrentModificationException when I tried looping through it normally. Gemini told me it was because allCustomers can be modified inside the loop, so we should loop backwards
+    Customer c = allCustomers.get(i);
+    c.timeLeft--;
+    
+    if (c.timeLeft <= 1) {   //Out of time
+      if (c.x >= 250)
+        c.destinations.add(new PVector(500,random(100,200),1));
+      else
+        c.destinations.add(new PVector(0,random(100,200),1));
+    }
+    
+    
+    
+    
+    c.drawMe();
+    c.move();
+    
   }
+
+  }
+  
+
+ 
+
+ 
 }
 
 void mousePressed() {

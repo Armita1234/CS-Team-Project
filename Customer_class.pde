@@ -55,13 +55,7 @@ class Customer {
     int[] scores = {0,0,0,0,0,0,0,0};
     
     for (int i = 0; i < 8; i++) {   //Fill in scores by evaluating each store individually
-      Store s  = allStores[i];
-      int currentScore = 0;
-      
-      for (int j = 0; j < 7; j++)
-        currentScore += this.interests[j]*s.niches[j];
-      
-      scores[i] = currentScore;
+      scores[i] = this.evaluate(allStores[i]);
     }
     
     
@@ -239,13 +233,19 @@ class Customer {
 
   
   
+  //2 different drawMe methods
   
-  void drawMe() {
+  void drawMeSmall() {
     fill(255,0,0);
     strokeWeight(1);
     circle(this.x,this.y,6);
+  }
   
-  }  //End of drawMe
+  void drawMeBig() {
+    fill(255,0,0);
+    strokeWeight(2.5);
+    circle(zoomInX(this.x), zoomInY(this.y), 15);
+  }
   
   
   
@@ -289,7 +289,7 @@ class Customer {
             why = this.preferences.get(0).y + 100;
           else
             why = this.preferences.get(0).y;
-          this.destinations.add(new PVector(random(this.preferences.get(0).x+40, this.preferences.get(0).x+80), why));
+          this.destinations.add(new PVector(random(this.preferences.get(0).x+45, this.preferences.get(0).x+187.5-45), why));
           
           //Determine path through store
           this.determinePath(this.preferences.get(0));

@@ -158,7 +158,7 @@ class Store {
     //Patches if selected
     if (drawPatches) {
       for (Patch p : this.patches)
-        p.drawMe();
+        p.drawMeSmall();
     }
     
     
@@ -250,13 +250,66 @@ class Store {
     netProfit = revenue - costOfGoodsSold;
   }
 
+
+  //Zoomed-in view store has everything multiplied by a factor of 2.5 (468.75 x 250 pixels), and stretches from (15.625, 50) to (484.375, 300)
   void drawInterior() {
     if (!isMainStore) {
       return;
     }
     
     background(235);
+    
+    
+    //Walls
+    stroke(0);
+    strokeWeight(5);
+    line(15.625,50, 15.625,300);
+    line(15.625,50, 484.375,50);
+    line(484.375,50, 484.375,300);
+    line(zoomInX(this.x), zoomInY(this.y+100), zoomInX(this.x+45),zoomInY(this.y+100));
+    line(zoomInX(this.x+187.5-45), zoomInY(this.y+100), zoomInX(this.x+187.5),zoomInY(this.y+100));
+    
+    
+    
+    //Patches if selected
+    if (drawPatches) {
+      for (Patch p : this.patches)
+       p.drawMeBig();
+    }
+    
+    
+    //Shelves & checkout (non negotiable)
 
+    fill(255,255,0);
+    strokeWeight(1);
+    if (this.slot < 4)
+      rect(zoomInX(this.x+91.5),zoomInY(this.y+63),26*2.5,15*2.5);
+    else
+      rect(zoomInX(this.x+91.5),zoomInY(this.y+2),26*2.5,15*2.5);
+      
+    
+    fill(180,180,255);
+      
+    if (this.slot < 4) {
+      rect(zoomInX(this.x), zoomInY(this.y+15), 12*2.5, 50*2.5);
+      rect(zoomInX(this.x+36), zoomInY(this.y+30), 12*2.5, 30*2.5);
+      rect(zoomInX(this.x+72), zoomInY(this.y+30), 12*2.5, 20*2.5);
+      rect(zoomInX(this.x+18), zoomInY(this.y), 40*2.5, 12*2.5);
+      rect(zoomInX(this.x+62), zoomInY(this.y), 40*2.5, 12*2.5);
+      rect(zoomInX(this.x+108), zoomInY(this.y+15), 12*2.5, 35*2.5);
+        
+    }
+      
+    else {
+      rect(zoomInX(this.x), zoomInY(this.y+15), 12*2.5, 50*2.5);       //Shelf a
+      rect(zoomInX(this.x+36), zoomInY(this.y+20), 12*2.5, 30*2.5);    //Shelf b
+      rect(zoomInX(this.x+72), zoomInY(this.y+30), 12*2.5, 20*2.5);    //Shelf f
+      rect(zoomInX(this.x+18), zoomInY(this.y+68), 40*2.5, 12*2.5);    //Shelf c
+      rect(zoomInX(this.x+62), zoomInY(this.y+68), 40*2.5, 12*2.5);    //Shelf d
+      rect(zoomInX(this.x+108), zoomInY(this.y+30), 12*2.5, 35*2.5);    //Shelf e
+    }
+    
+    
     drawProfitPanel();
       
   }

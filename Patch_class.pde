@@ -33,9 +33,18 @@ class Patch {
     return new PVector(x,y);
   }
   
-  void drawMe() {
+  
+  //2 different drawMe methods
+  
+  void drawMeSmall() {
     fill(180,100,100);
     rect(this.x,this.y,this.w,this.h);
+  }
+  
+  void drawMeBig() {
+    strokeWeight(1);
+    fill (180,100,100);
+    rect(zoomInX(this.x), zoomInY(this.y), this.w*2.5, this.h*2.5);
   }
   
   

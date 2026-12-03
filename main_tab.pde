@@ -15,7 +15,7 @@ boolean mainStoreOpen = false;
 //>>>>>>> Stashed changes
 ArrayList<Customer> allCustomers = new ArrayList<Customer>();
 PVector[] storeCorners = {new PVector(10,10), new PVector(130,10), new PVector(250,10), new PVector(370,10), new PVector(10,210), new PVector(130,210), new PVector(250,210), new PVector(370,210)};
-boolean drawPatches = false;
+boolean drawPatches = true;
 boolean showLayouts = true;
 
 
@@ -44,27 +44,16 @@ void setup() {
 
     allStores[i] = new Store( "Store " + (i + 1), storeX, storeY, i, i == 2, 1, 2, 3, 4, 5, 6, 7);
   }
+  
+  println(allStores[2].x, allStores[2].y);
 }
 
 void draw() {
-  if (mainStoreOpen) {
-    allStores[2].drawInterior();
-  } else {
-    background(225);
-
-    fill(0);
-    textAlign(CENTER);
-    textSize(25);
-    text("CONSUMR - SHOPPING MALL", 340, 55);
-
-    for (int i = 0; i < allStores.length; i++) {
-      allStores[i].drawStores();
-    }
-    
-     
+  
+  
   //Customer stuff
   if (allCustomers.size() < 20)
-    allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), randomGaussian()*sdInc+avgInc, randomGaussian()*sdRes+avgRes, round(random(0,1))*750, random(100,200), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10))));
+    allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), randomGaussian()*sdInc+avgInc, randomGaussian()*sdRes+avgRes, round(random(0,1))*750, random(150,300), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10))));
     
   for (int i = allCustomers.size()-1; i >= 0; i--) { //There was a concurrentModificationException when I tried looping through it normally. Gemini told me it was because allCustomers can be modified inside the loop, so we should loop backwards
     Customer c = allCustomers.get(i);
@@ -77,13 +66,40 @@ void draw() {
         c.destinations.add(new PVector(0,random(100,200),1));
     }
     
-    
-    
-    
-    c.drawMe();
-    c.move();
-    
+    c.move(); //Notice how drawMe isn't here. That's because we draw differently depending on the view
   }
+    
+    
+  
+  
+  if (mainStoreOpen) {
+    allStores[2].drawInterior();
+    
+    for (Customer c : allCustomers) {
+      if (allStores[2].contains(c.x, c.y)) 
+        c.drawMeBig();
+    }
+    
+    
+  } //End of zoomed in view logic
+  
+  
+  else {
+    background(225);
+
+    fill(0);
+    textAlign(CENTER);
+    textSize(25);
+    text("CONSUMR - SHOPPING MALL", 340, 55);
+
+    for (int i = 0; i < allStores.length; i++) {
+      allStores[i].drawStores();
+    }
+    
+    
+    //Draw all customers
+    for (Customer c : allCustomers)
+      c.drawMeSmall();
 
   }
   

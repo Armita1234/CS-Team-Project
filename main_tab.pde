@@ -34,6 +34,12 @@ float sdRes = 10;
 void setup() {
   size(750, 450);
   createGUI();
+  
+  //Open product menu if we start in expanded
+  if (mainStoreOpen)
+    showProductMenu();
+  else
+    hideProductMenu();
 
   for (int i = 0; i < 8; i++) {
     int col = i % 4;
@@ -113,8 +119,12 @@ void mousePressed() {
   if (!mainStoreOpen) {
     if (allStores[2].contains(mouseX, mouseY)) {
       mainStoreOpen = true;
+      showProductMenu(); //For this part, it might be the other way around
     }
-  } else {
+  } 
+  
+  else {
     mainStoreOpen = false;
+    hideProductMenu();
   }
 }

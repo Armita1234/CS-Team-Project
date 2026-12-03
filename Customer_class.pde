@@ -15,6 +15,7 @@ class Customer {
   
   float x,y;
   PVector vel;
+  float speed;  //.4 to .7
   ArrayList<PVector> destinations;
   ArrayList<Store> preferences;
   
@@ -34,6 +35,7 @@ class Customer {
     this.x = eks;
     this.y = why;
     this.vel = new PVector(0,0);
+    this.speed = random(0.4,0.7);
     this.destinations = new ArrayList<PVector>();
     
     this.timeLeft = round(random(12000,30000)); //Number of frames they have, corresponds to 200-500 seconds
@@ -90,7 +92,7 @@ class Customer {
     this.destinations.add(new PVector(random(this.preferences.get(0).x+40, this.preferences.get(0).x+80), wye)); // Go to door of store
     
     this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
-    this.vel.setMag(0.5);
+    this.vel.setMag(this.speed);
     
   } //End of constructor
   
@@ -262,7 +264,7 @@ class Customer {
         
         if (this.destinations.size() > 0) {  //More destinations to be! We already know where we're going to go next
           this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
-          this.vel.setMag(0.5);
+          this.vel.setMag(this.speed);
         }
         
         
@@ -271,7 +273,7 @@ class Customer {
           this.preferences.remove(this.preferences.get(0));
           
           this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
-          this.vel.setMag(0.5);
+          this.vel.setMag(this.speed);
         }
         
         
@@ -284,7 +286,7 @@ class Customer {
           //Add destination to the mouth of the store
           float why = 0;
           if (this.preferences.get(0).slot < 4)
-            why = this.preferences.get(0).y + 80;
+            why = this.preferences.get(0).y + 100;
           else
             why = this.preferences.get(0).y;
           this.destinations.add(new PVector(random(this.preferences.get(0).x+40, this.preferences.get(0).x+80), why));
@@ -293,7 +295,7 @@ class Customer {
           this.determinePath(this.preferences.get(0));
           
           this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
-          this.vel.setMag(0.5);
+          this.vel.setMag(this.speed);
         }
         
         
@@ -304,7 +306,7 @@ class Customer {
             this.destinations.add(new PVector(0,random(100,200),1));
           
           this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
-          this.vel.setMag(0.5);
+          this.vel.setMag(this.speed);
         }
       } //End of if we remain in the mall and have to pick a new destination
     } //End of if we've arrived at our destination

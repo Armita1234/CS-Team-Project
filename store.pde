@@ -196,8 +196,9 @@ class Store {
   }
 
   void addProduct(String productName, float purchaseCost, float salePrice, int quantity, int[] nicheValues) {
+    print("Im being called");
     if (isMainStore && numberOfProducts < 7) {
-      
+      print("Item is made");
       productNames[numberOfProducts] = productName;
       purchaseCosts[numberOfProducts] = purchaseCost;
       salePrices[numberOfProducts] = salePrice;
@@ -205,6 +206,7 @@ class Store {
       quantitySold[numberOfProducts] = 0;
       numberOfProducts++;
       
+      print("hey i made a new item");
       Product newProduct = new Product(productName, purchaseCost, salePrice, quantity, nicheValues);
       products.add(newProduct);
       this.niches = Product.getNicheAverage(this.products);

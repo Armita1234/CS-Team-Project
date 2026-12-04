@@ -62,6 +62,6 @@ void hideProductMenu() {
   homeLabel.setVisible(false);
   artsLabel.setVisible(false);
   healthLabel.setVisible(false);
-nicheLabel.setVisible(false);
+  nicheLabel.setVisible(false);
   
 }

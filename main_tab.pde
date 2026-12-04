@@ -30,9 +30,6 @@ void setup() {
     showProductMenu();
   else
     hideProductMenu();
-    fill(255);
-    strokeWeight(2);
-    rect(750,0,1050,450);
 
   for (int i = 0; i < 8; i++) {
     int col = i % 4;
@@ -85,7 +82,11 @@ void draw() {
   
   else {
     background(225);
-
+    fill(255);
+    strokeWeight(2);
+    rect(750,0,1050,450);
+    fill(0);
+    text("gui will be going here!!", 900,50);
     fill(0);
     textAlign(CENTER);
     textSize(25);
@@ -108,16 +109,26 @@ void draw() {
  
 }
 
-void mousePressed() {
-  if (!mainStoreOpen) {
-    if (allStores[2].contains(mouseX, mouseY)) {
-      mainStoreOpen = true;
-      showProductMenu(); //For this part, it might be the other way around
-    }
-  } 
+float getBellCurve() { //Formula to determine average age, and deviations from it; values will be replaced at the end when GUI is being made
+  int medianAge = 20;
+  int ageDeviation = 30;
   
-  else {
-    mainStoreOpen = false;
-    hideProductMenu();
+  float finalAge = medianAge + (randomGaussian() * ageDeviation);
+  return finalAge;
+}
+
+void keyPressed() {
+  if (key == ',') {
+    if (!mainStoreOpen) {
+      if (allStores[2].contains(mouseX, mouseY)) {
+        mainStoreOpen = true;
+        showProductMenu(); //For this part, it might be the other way around
+      }
+    } 
+    
+    else {
+      mainStoreOpen = false;
+      hideProductMenu();
+    }
   }
 }

@@ -15,51 +15,71 @@
  */
 
 public void nameField_change(GTextField source, GEvent event) { //_CODE_:nameField:341755:
-  println("nameField - GTextField >> GEvent." + event + " @ " + millis());
+  println("changing name");
 } //_CODE_:nameField:341755:
 
 public void stockField_change(GTextField source, GEvent event) { //_CODE_:stockField:381006:
-  println("stockField - GTextField >> GEvent." + event + " @ " + millis());
+  println("changing stock");
 } //_CODE_:stockField:381006:
 
 public void costField_change(GTextField source, GEvent event) { //_CODE_:costField:705779:
-  println("costField - GTextField >> GEvent." + event + " @ " + millis());
+  println("changing cost to buy");
 } //_CODE_:costField:705779:
 
 public void priceField_change(GTextField source, GEvent event) { //_CODE_:priceField:272314:
-  println("priceField - GTextField >> GEvent." + event + " @ " + millis());
+  println("changing selling price");
 } //_CODE_:priceField:272314:
 
 public void techSlider_change(GCustomSlider source, GEvent event) { //_CODE_:techSlider:948175:
-  println("techSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+  println("tech");
 } //_CODE_:techSlider:948175:
 
 public void entertainmentSlider_change(GCustomSlider source, GEvent event) { //_CODE_:entertainmentSlider:233612:
-  println("entertainmentSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+  println("ent");
 } //_CODE_:entertainmentSlider:233612:
 
 public void sportsSlider_change(GCustomSlider source, GEvent event) { //_CODE_:sportsSlider:637641:
-  println("sportsSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+  println("sports");
 } //_CODE_:sportsSlider:637641:
 
 public void fashionSlider_change(GCustomSlider source, GEvent event) { //_CODE_:fashionSlider:294719:
-  println("fashionSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+  println("fashion");
 } //_CODE_:fashionSlider:294719:
 
 public void homeSlider_change1(GCustomSlider source, GEvent event) { //_CODE_:homeSlider:615146:
-  println("homeSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+  println("home");
 } //_CODE_:homeSlider:615146:
 
 public void artsSlider_change(GCustomSlider source, GEvent event) { //_CODE_:artsSlider:411991:
-  println("artsSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+  println("arts");
 } //_CODE_:artsSlider:411991:
 
 public void healthSlider_change(GCustomSlider source, GEvent event) { //_CODE_:healthSlider:451312:
-  println("healthSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+  println("health");
 } //_CODE_:healthSlider:451312:
 
 public void complete_click(GButton source, GEvent event) { //_CODE_:complete:684542:
-  println("complete - GButton >> GEvent." + event + " @ " + millis());
+  String pName = nameField.getText();
+  float pCost = float(costField.getText());
+  float pPrice = float(priceField.getText());
+  int pStock = int(stockField.getText());
+  int[] sliderValues = {
+      techSlider.getValueI(),
+      entertainmentSlider.getValueI(),
+      sportsSlider.getValueI(),
+      fashionSlider.getValueI(),
+      homeSlider.getValueI(),
+      artsSlider.getValueI(),
+      healthSlider.getValueI()
+    };
+    
+    allStores[2].addProduct(pName, pCost, pPrice, pStock, sliderValues);    
+    //Resets the text boxes
+    nameField.setText("");
+    costField.setText("");
+    priceField.setText("");
+    stockField.setText("");
+    
 } //_CODE_:complete:684542:
 
 
@@ -101,7 +121,7 @@ public void createGUI(){
   entertainmentSlider = new GCustomSlider(this, 230, 125, 200, 45, "grey_blue");
   entertainmentSlider.setShowValue(true);
   entertainmentSlider.setShowLimits(true);
-  entertainmentSlider.setLimits(5, 5, 10);
+  entertainmentSlider.setLimits(5, 0, 10);
   entertainmentSlider.setNbrTicks(11);
   entertainmentSlider.setStickToTicks(true);
   entertainmentSlider.setShowTicks(true);
@@ -121,6 +141,7 @@ public void createGUI(){
   fashionSlider = new GCustomSlider(this, 230, 185, 200, 45, "grey_blue");
   fashionSlider.setShowValue(true);
   fashionSlider.setShowLimits(true);
+  fashionSlider.setNbrTicks(11);
   fashionSlider.setLimits(5, 0, 10);
   fashionSlider.setStickToTicks(true);
   fashionSlider.setShowTicks(true);

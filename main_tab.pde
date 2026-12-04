@@ -8,11 +8,6 @@ GPanel openProductPanel;
 Store[] allStores = new Store[8];
 boolean mainStoreOpen = false;
 
-
-
-
-
-//>>>>>>> Stashed changes
 ArrayList<Customer> allCustomers = new ArrayList<Customer>();
 PVector[] storeCorners = {new PVector(10,10), new PVector(130,10), new PVector(250,10), new PVector(370,10), new PVector(10,210), new PVector(130,210), new PVector(250,210), new PVector(370,210)};
 boolean drawPatches = true;
@@ -26,11 +21,6 @@ float sdInc = 10000;
 float avgRes = 50;
 float sdRes = 10;
 
-
-//<<<<<<< Updated upstream
-//=======
-
-//>>>>>>> Stashed changes
 void setup() {
   size(1050, 450);
   createGUI();
@@ -40,6 +30,9 @@ void setup() {
     showProductMenu();
   else
     hideProductMenu();
+    fill(255);
+    strokeWeight(2);
+    rect(750,0,1050,450);
 
   for (int i = 0; i < 8; i++) {
     int col = i % 4;

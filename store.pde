@@ -278,7 +278,7 @@ void drawStoreLayout(boolean zoomed){
     //Right wall
     line(zoomInX(this.x+storeWidth), zoomInY(this.y), zoomInX(this.x+storeWidth), zoomInY(this.y+storeHeight));
     //Bottom walls
-    line(zoomInX(this.x+storeWidth), zoomInY(this.y+storeHeight), zoomInX(this.x+45),zoomInY(this.y+storeHeight));
+    line(zoomInX(this.x), zoomInY(this.y+storeHeight), zoomInX(this.x+45),zoomInY(this.y+storeHeight));
     line(zoomInX(this.x+storeWidth-45), zoomInY(this.y+storeHeight), zoomInX(this.x+storeWidth),zoomInY(this.y+storeHeight));
     
     

@@ -41,7 +41,8 @@ void setup() {
     allStores[i] = new Store( "Store " + (i + 1), storeX, storeY, i, i == 2, 1, 2, 3, 4, 5, 6, 7);
   }
   
-  println(allStores[2].x, allStores[2].y);
+  for (Store s : allStores)
+    println(s.products.size());
 }
 
 void draw() {

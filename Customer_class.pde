@@ -6,6 +6,8 @@ class Customer {
   // FIELDS
   //
   //-------------------------------------------------------------------------------------------------------------------
+  
+  //Characteristics
   String name;
   int age;
   float income;
@@ -13,11 +15,13 @@ class Customer {
   float responsibility;
   float timeLeft;
   
+  //Movement
   float x,y;
   PVector vel;
   float speed;  //.4 to .7
-  ArrayList<PVector> destinations;
+  ArrayList<PVector> destinations;  //z-value of 1 means leavin gthe mall. z-value of 2 means stop to inspect product
   ArrayList<Store> preferences;
+  int freeze;
   
   
   
@@ -127,19 +131,19 @@ class Customer {
       newDests.get(7).set(s.patches[12].getRandomPoint());
       
       //Hit patch 7 no matter what
-      newDests.get(1).set(s.patches[7].getRandomPoint());
+      newDests.get(1).set(s.patches[7].getRandomPoint());  newDests.get(1).z = 2;   //The z-value of 2 is so that they no to stop when they arrive there
   
       //Hit patch 8 if store sells 2 or more products
       if (s.products.size() >= 2)
-        newDests.get(2).set(s.patches[8].getRandomPoint());
+        newDests.get(2).set(s.patches[8].getRandomPoint());   newDests.get(2).z = 2;
   
       //Hit patch 9 if store sells 3 or more products
       if (s.products.size() >= 3)
-        newDests.get(4).set(s.patches[9].getRandomPoint());
+        newDests.get(4).set(s.patches[9].getRandomPoint());   newDests.get(4).z = 2;
   
       //Hit patch 11 if store sells 4 or more products
       if (s.products.size() >= 4)
-        newDests.get(6).set(s.patches[11].getRandomPoint());
+        newDests.get(6).set(s.patches[11].getRandomPoint());   newDests.get(6).z = 2;
         
     }  //End of small path code
   
@@ -163,12 +167,16 @@ class Customer {
       
       if (s.products.size() == 1) { //Patch 2 only
         newDests.get(2).set(s.patches[2].getRandomPoint());
+        newDests.get(2).z = 2;
       }
       
       
       if (s.products.size() == 2) {  //Patches 3 & 11
         newDests.get(3).set(s.patches[3].getRandomPoint());
         newDests.get(9).set(s.patches[11].getRandomPoint());
+        
+        newDests.get(3).z = 2;
+        newDests.get(9).z = 2;
       }
       
       
@@ -176,6 +184,10 @@ class Customer {
         newDests.get(2).set(s.patches[2].getRandomPoint());
         newDests.get(5).set(s.patches[5].getRandomPoint());
         newDests.get(9).set(s.patches[11].getRandomPoint());
+        
+        newDests.get(2).z = 2;
+        newDests.get(5).z = 2;
+        newDests.get(9).z = 2;
       }
       
       
@@ -184,6 +196,11 @@ class Customer {
         newDests.get(3).set(s.patches[3].getRandomPoint());
         newDests.get(7).set(s.patches[9].getRandomPoint());
         newDests.get(9).set(s.patches[11].getRandomPoint());
+        
+        newDests.get(2).z = 2;
+        newDests.get(3).z = 2;
+        newDests.get(7).z = 2;
+        newDests.get(9).z = 2;
       }
       
       
@@ -192,6 +209,11 @@ class Customer {
         newDests.get(3).set(s.patches[3].getRandomPoint());
         newDests.get(5).set(s.patches[5].getRandomPoint());
         newDests.get(9).set(s.patches[11].getRandomPoint());
+        
+        newDests.get(2).z = 2;
+        newDests.get(3).z = 2;
+        newDests.get(5).z = 2;
+        newDests.get(11).z = 2;
       }
       
       
@@ -201,6 +223,12 @@ class Customer {
         newDests.get(5).set(s.patches[5].getRandomPoint());
         newDests.get(7).set(s.patches[9].getRandomPoint());
         newDests.get(9).set(s.patches[11].getRandomPoint());
+        
+        newDests.get(2).z = 2;
+        newDests.get(3).z = 2;
+        newDests.get(5).z = 2;
+        newDests.get(9).z = 2;
+        newDests.get(11).z = 2;
       }
       
     } //End of big path code
@@ -259,6 +287,10 @@ class Customer {
         
       
       else {  //We are staying in the mall!
+        
+        if (this.destinations.get(0).z == 2)  //If the point we just arrived at is a non-checkpoint patch point, we stop for 2 seconds to check out the product on the shelf
+          this.freeze = 120;
+        
         this.destinations.remove(this.destinations.get(0));
         
         
@@ -312,9 +344,15 @@ class Customer {
     } //End of if we've arrived at our destination
       
     
-    this.x += this.vel.x;  //Update position
-    this.y += this.vel.y;
     
+    //Execute motion
+    if (this.freeze > 0)
+      this.freeze--;
+    
+    else {
+      this.x += this.vel.x;
+      this.y += this.vel.y;
+    }
     
     
   } // End of move

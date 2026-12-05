@@ -271,11 +271,15 @@ void drawStoreLayout(boolean zoomed){
     //Walls
     stroke(0);
     strokeWeight(5);
-    line(15.625,50, 15.625,300);
-    line(15.625,50, 484.375,50);
-    line(484.375,50, 484.375,300);
-    line(zoomInX(this.x), zoomInY(this.y+100), zoomInX(this.x+45),zoomInY(this.y+100));
-    line(zoomInX(this.x+187.5-45), zoomInY(this.y+100), zoomInX(this.x+187.5),zoomInY(this.y+100));
+    //Left wall
+    line(zoomInX(this.x), zoomInY(this.y), zoomInX(this.x), zoomInY(this.y+storeHeight));;
+    //Top wall
+    line(zoomInX(this.x), zoomInY(this.y), zoomInX(this.x+storeWidth), zoomInY(this.y));
+    //Right wall
+    line(zoomInX(this.x+storeWidth), zoomInY(this.y), zoomInX(this.x+storeWidth), zoomInY(this.y+storeHeight));
+    //Bottom walls
+    line(zoomInX(this.x+storeWidth), zoomInY(this.y+storeHeight), zoomInX(this.x+45),zoomInY(this.y+storeHeight));
+    line(zoomInX(this.x+storeWidth-45), zoomInY(this.y+storeHeight), zoomInX(this.x+storeWidth),zoomInY(this.y+storeHeight));
     
     
     
@@ -335,7 +339,7 @@ void drawStoreLayout(boolean zoomed){
   
 void layoutRect(float rx, float ry, float rw, float rh, boolean zoomed){
   if (zoomed){
-   rect(zoomInX(this.x+rx*scaleX), zoomInY(this.y+ry*scaleY), rw*scaleX*2.5, rh*scaleY*2.5); 
+   rect(zoomInX(this.x+rx*scaleX), zoomInY(this.y+ry*scaleY), rw*scaleX*4, rh*scaleY*4); 
  }
    
    else{

@@ -1,13 +1,13 @@
 float zoomInX(float input) { //Converts x-values from zoomed out to zoomed in views
   
-  return 2.5*(input-375) + 15.625;
+  return 4*(input-375)+20;
   
 }
 
 
 float zoomInY(float input) { //Same thing for y-values
   
-  return 2.5*(input) + 50;
+  return 4*input+10;
   
 }
 

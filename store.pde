@@ -25,6 +25,9 @@ class Store {
 
   float storeWidth = 187.5;
   float storeHeight = 100;
+  float scaleX=storeWidth/120;
+  float scaleY=storeHeight/80;
+  
   ArrayList<Product> products;
   Patch[] patches;
 //<<<<<<< Updated upstream
@@ -65,38 +68,38 @@ class Store {
       //Fill in patches
     this.patches = new Patch[14];
     if (this.slot < 4) {
-      this.patches[0] = new Patch(this.x+50, this.y+68, 20, 10);
-      this.patches[1] = new Patch(this.x+20, this.y+63, 13, 10);
-      this.patches[2] = new Patch(this.x+14, this.y+44, 4, 18);
-      this.patches[3] = new Patch(this.x+30,this.y+32, 4, 12);
-      this.patches[4] = new Patch(this.x+25, this.y+16, 8, 10);
-      this.patches[5] = new Patch(this.x+36, this.y+14, 15, 4);
-      this.patches[6] = new Patch(this.x+60, this.y+16, 10, 10);
-      this.patches[7] = new Patch(this.x+50, this.y+44, 4, 13);
-      this.patches[8] = new Patch(this.x+66, this.y+32, 4, 12);
-      this.patches[9] = new Patch(this.x+70, this.y+14, 18, 4);
-      this.patches[10] = new Patch(this.x+90, this.y+16, 10,10);
-      this.patches[11] = new Patch(this.x+102, this.y+28, 4, 16);
-      this.patches[12] = new Patch(this.x+90, this.y+47, 10, 5);
-      this.patches[13] = new Patch(this.x+75, this.y+59, 10, 5);
+      this.patches[0] = new Patch(this.x+50*scaleX, this.y+68*scaleY, 20*scaleX, 10*scaleY);
+      this.patches[1] = new Patch(this.x+20*scaleX, this.y+63*scaleY, 13*scaleX, 10*scaleY);
+      this.patches[2] = new Patch(this.x+14*scaleX, this.y+44*scaleY, 4*scaleX, 18*scaleY);
+      this.patches[3] = new Patch(this.x+30*scaleX,this.y+32*scaleY, 4*scaleX, 12*scaleY);
+      this.patches[4] = new Patch(this.x+25*scaleX, this.y+16*scaleY, 8*scaleX, 10*scaleY);
+      this.patches[5] = new Patch(this.x+36*scaleX, this.y+14*scaleY, 15*scaleX, 4*scaleY);
+      this.patches[6] = new Patch(this.x+60*scaleX, this.y+16*scaleY, 10*scaleX, 10*scaleY);
+      this.patches[7] = new Patch(this.x+50*scaleX, this.y+44*scaleY, 4*scaleX, 13*scaleY);
+      this.patches[8] = new Patch(this.x+66*scaleX, this.y+32*scaleY, 4*scaleX, 12*scaleY);
+      this.patches[9] = new Patch(this.x+70*scaleX, this.y+14*scaleY, 18*scaleX, 4*scaleY);
+      this.patches[10] = new Patch(this.x+90*scaleX, this.y+16*scaleY, 10*scaleX,10*scaleY);
+      this.patches[11] = new Patch(this.x+102*scaleX, this.y+28*scaleY, 4*scaleX, 16*scaleY);
+      this.patches[12] = new Patch(this.x+90*scaleX, this.y+47*scaleY, 10*scaleX, 5*scaleY);
+      this.patches[13] = new Patch(this.x+75*scaleX, this.y+59*scaleY, 10*scaleX, 5*scaleY);
     }
     
     
     else {
-      this.patches[0] = new Patch(this.x+50, this.y+2, 20, 10);
-      this.patches[1] = new Patch(this.x+20, this.y+7, 13, 10);
-      this.patches[2] = new Patch(this.x+14, this.y+18, 4, 18);
-      this.patches[3] = new Patch(this.x+30,this.y+36, 4, 12);
-      this.patches[4] = new Patch(this.x+25, this.y+54, 8, 10);
-      this.patches[5] = new Patch(this.x+36, this.y+62, 15, 4);
-      this.patches[6] = new Patch(this.x+60, this.y+54, 10, 10);
-      this.patches[7] = new Patch(this.x+50, this.y+23, 4, 13);
-      this.patches[8] = new Patch(this.x+66, this.y+36, 4, 12);
-      this.patches[9] = new Patch(this.x+70, this.y+62, 18, 4);
-      this.patches[10] = new Patch(this.x+90, this.y+54, 10,10);
-      this.patches[11] = new Patch(this.x+102, this.y+36, 4, 16);
-      this.patches[12] = new Patch(this.x+90, this.y+28, 10, 5);
-      this.patches[13] = new Patch(this.x+75, this.y+16, 10, 5);
+      this.patches[0] = new Patch(this.x+50*scaleX, this.y+2*scaleY, 20*scaleX, 10*scaleY);
+      this.patches[1] = new Patch(this.x+20*scaleX, this.y+7*scaleY, 13*scaleX, 10*scaleY);
+      this.patches[2] = new Patch(this.x+14*scaleX, this.y+18*scaleY, 4*scaleX, 18*scaleY);
+      this.patches[3] = new Patch(this.x+30*scaleX,this.y+36*scaleY, 4*scaleX, 12*scaleY);
+      this.patches[4] = new Patch(this.x+25*scaleX, this.y+54*scaleY, 8*scaleX, 10*scaleY);
+      this.patches[5] = new Patch(this.x+36*scaleX, this.y+62*scaleY, 15*scaleX, 4*scaleY);
+      this.patches[6] = new Patch(this.x+60*scaleX, this.y+54*scaleY, 10*scaleX, 10*scaleY);
+      this.patches[7] = new Patch(this.x+50*scaleX, this.y+23*scaleY, 4*scaleX, 13*scaleY);
+      this.patches[8] = new Patch(this.x+66*scaleX, this.y+36*scaleY, 4*scaleX, 12*scaleY);
+      this.patches[9] = new Patch(this.x+70*scaleX, this.y+62*scaleY, 18*scaleX, 4*scaleY);
+      this.patches[10] = new Patch(this.x+90*scaleX, this.y+54*scaleY, 10*scaleX,10*scaleY);
+      this.patches[11] = new Patch(this.x+102*scaleX, this.y+36*scaleY, 4*scaleX, 16*scaleY);
+      this.patches[12] = new Patch(this.x+90*scaleX, this.y+28*scaleY, 10*scaleX, 5*scaleY);
+      this.patches[13] = new Patch(this.x+75*scaleX, this.y+16*scaleY, 10*scaleX, 5*scaleY);
     }
     
 
@@ -119,39 +122,9 @@ class Store {
     
     //Draw layout if we want to
     if (showLayouts) {
-      
-      //Checkout
-      fill(255,255,0);
-      strokeWeight(1);
-      if (this.slot < 4)
-        rect(this.x+91.5,this.y+63,26,15);
-      else
-        rect(this.x+91.5,this.y+2,26,15);
-      
-      
-      //Shelves are 12 wide
-      fill(180,180,255);
-      
-      if (this.slot < 4) {
-        rect(this.x, this.y+15, 12, 50);
-        rect(this.x+36, this.y+30, 12, 30);
-        rect(this.x+72, this.y+30, 12, 20);
-        rect(this.x+18, this.y, 40, 12);
-        rect(this.x+62, this.y, 40, 12);
-        rect(this.x+108, this.y+15, 12,35);
-        
-      }
-      
-      else {
-        rect(this.x, this.y+15, 12, 50);       //Shelf a
-        rect(this.x+36, this.y+20, 12, 30);    //Shelf b
-        rect(this.x+72, this.y+30, 12, 20);    //Shelf f
-        rect(this.x+18, this.y+68, 40, 12);    //Shelf c
-        rect(this.x+62, this.y+68, 40, 12);    //Shelf d
-        rect(this.x+108, this.y+30, 12,35);    //Shelf e
-      }
-      
+      drawStoreLayout(false);     
     } // end of if showing layouts
+    
     
     
     
@@ -177,6 +150,39 @@ class Store {
     
   } //End of drawStores
 
+void drawStoreLayout(boolean zoomed){
+  fill(255,255,0);
+  //checkout
+  if(this.slot<4){
+   layoutRect(91.5, 63, 26, 15, zoomed);
+  }
+   
+  else{
+   layoutRect(91.5, 2, 26, 15, zoomed);
+  }
+   
+   //shelves
+   fill(180,180,255);
+   if(this.slot<4){
+    layoutRect(0, 15, 12, 50, zoomed);
+    layoutRect(36, 30, 12, 30, zoomed);
+    layoutRect(72, 30, 12, 20, zoomed);
+    layoutRect(18, 0, 40, 12, zoomed);
+    layoutRect(62, 0, 40, 12, zoomed);
+    layoutRect(108, 15, 12, 35, zoomed);
+   }
+
+  else{
+    layoutRect(0, 15, 12, 50, zoomed);
+    layoutRect(36, 20, 12, 30, zoomed);
+    layoutRect(72, 30, 12, 20, zoomed);
+    layoutRect(18, 68, 40, 12, zoomed);
+    layoutRect(62, 68, 40, 12, zoomed);
+    layoutRect(108, 30, 12, 35, zoomed);
+  }
+ 
+  
+}
   boolean contains(float mx, float my) {
     return mx >= x && mx <= x + storeWidth && my >= y && my <= y + storeHeight;
   }
@@ -281,35 +287,7 @@ class Store {
     
     
     //Shelves & checkout (non negotiable)
-
-    fill(255,255,0);
-    strokeWeight(1);
-    if (this.slot < 4)
-      rect(zoomInX(this.x+91.5),zoomInY(this.y+63),26*2.5,15*2.5);
-    else
-      rect(zoomInX(this.x+91.5),zoomInY(this.y+2),26*2.5,15*2.5);
-      
-    
-    fill(180,180,255);
-      
-    if (this.slot < 4) {
-      rect(zoomInX(this.x), zoomInY(this.y+15), 12*2.5, 50*2.5);
-      rect(zoomInX(this.x+36), zoomInY(this.y+30), 12*2.5, 30*2.5);
-      rect(zoomInX(this.x+72), zoomInY(this.y+30), 12*2.5, 20*2.5);
-      rect(zoomInX(this.x+18), zoomInY(this.y), 40*2.5, 12*2.5);
-      rect(zoomInX(this.x+62), zoomInY(this.y), 40*2.5, 12*2.5);
-      rect(zoomInX(this.x+108), zoomInY(this.y+15), 12*2.5, 35*2.5);
-        
-    }
-      
-    else {
-      rect(zoomInX(this.x), zoomInY(this.y+15), 12*2.5, 50*2.5);       //Shelf a
-      rect(zoomInX(this.x+36), zoomInY(this.y+20), 12*2.5, 30*2.5);    //Shelf b
-      rect(zoomInX(this.x+72), zoomInY(this.y+30), 12*2.5, 20*2.5);    //Shelf f
-      rect(zoomInX(this.x+18), zoomInY(this.y+68), 40*2.5, 12*2.5);    //Shelf c
-      rect(zoomInX(this.x+62), zoomInY(this.y+68), 40*2.5, 12*2.5);    //Shelf d
-      rect(zoomInX(this.x+108), zoomInY(this.y+30), 12*2.5, 35*2.5);    //Shelf e
-    }
+    drawStoreLayout(true);
     
     
     drawProfitPanel();
@@ -354,4 +332,21 @@ class Store {
       text("Profit per item: $" + nf(salePrices[i] - purchaseCosts[i], 0, 2), width - 235, productY + 30);
     }
   }
+  
+void layoutRect(float rx, float ry, float rw, float rh, boolean zoomed){
+  if (zoomed){
+   rect(zoomInX(this.x+rx*scaleX), zoomInY(this.y+ry*scaleY), rw*scaleX*2.5, rh*scaleY*2.5); 
+ }
+   
+   else{
+      rect(this.x+rx*scaleX, this.y+ry*scaleY, rw*scaleX, rh*scaleY); 
+   
+     
+     
+   }
+    
+    
+  }
+  
+  
 }

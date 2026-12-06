@@ -125,11 +125,16 @@ class Customer {
   
   
   boolean evaluateProduct(Product p) {   //Do we buy this product or not?
+    float actualBudget = this.remainingBudget;
+    
+    for (Product p : this.cart) {
+      actualBudget -= p.sellPrice;
+    }
     
     int score = 0;
     float randomness = random(0,100);
     
-    if (p.sellPrice > this.remainingBudget) score -= 999999;   //Don't buy if too expensive
+    if (p.sellPrice > this.actualBudget) score -= 999999;   //Don't buy if too expensive
     
     for (int i = 0; i < 7; i++) //Interest resonation
       score += p.niches[i]*this.interests[i];
@@ -139,10 +144,15 @@ class Customer {
   
   
   
-  void checkout() {
-    for (Product p : this.cart) {
-      
-    }
+  void purchase(Product p) {
+    this.cart.remove(p);
+    this.purchased.add(p);
+    this.remainingBudget -= p.sellPrice;
+    
+    p.brand.revenue += p.sellPrice;
+    p.brand.costOfGoodsSold += p.purchaseCost;
+    p.brand.netProfit += p.sellPrice-p.purchaseCost;
+    p.brand.inBank += p.sellPrice-p.purchaseCost;
   }
   
   
@@ -426,7 +436,7 @@ class Customer {
         
         if (this.destinations.size() == 0) {  //Destinations is empty, so we have to set new destinations
         
-          //We've just arrived at the mouth of a store
+          //We've just arrived at the mouth of a store and are about to enter
           if (this.preferences.size() > 1 && this.currentStore == null) {    
             this.currentStore = this.preferences.get(0);
             this.determinePath(this.preferences.get(0));
@@ -461,45 +471,7 @@ class Customer {
         } //End of setting new destinations
         
         
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        /*
-        else if (this.preferences.size() == 8) {  //We have arrived at the first store and we have no destinations lined up
-          this.determinePath(this.preferences.get(0));
-          this.currentStore = this.preferences.get(0);
-          this.preferences.remove(this.preferences.get(0));
-          
-          this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
-          this.vel.setMag(this.speed);
-        }
-        
-        
-        else if (this.preferences.size() > 1) {  //We have reached the end of a store. Destinations is empty. It's time to set out towards the next one.
-          
-          this.preferences.remove(this.preferences.get(0));
-          this.currentStore = null;
-          
-          this.destinations.add(new PVector(this.x, random(120,180)));  //Navigate to the middle of the mall so we don't stick to walls
-          
-          //Add destination to the mouth of the store
-          float why = 0;
-          if (this.preferences.get(0).slot < 4)
-            why = this.preferences.get(0).y + 100;
-          else
-            why = this.preferences.get(0).y;
-          this.destinations.add(new PVector(random(this.preferences.get(0).x+45, this.preferences.get(0).x+187.5-45), why));
-          
-          //Determine path through store
-          this.determinePath(this.preferences.get(0));
-          
-          this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
-          this.vel.setMag(this.speed);
-        }
-        */
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        
-        
-        
-        
+
         //Update velocity
         this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
         this.vel.setMag(this.speed);

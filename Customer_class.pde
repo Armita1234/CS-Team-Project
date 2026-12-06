@@ -405,7 +405,8 @@ class Customer {
     fill(255,0,0);
     strokeWeight(2.5);
     stroke(0);
-    circle(zoomInX(this.x), zoomInY(this.y), 15);
+    circle(zoomInX(this.x), zoomInY(this.y), 24);
+    this.drawBagsBig();
   }
   
   
@@ -432,6 +433,32 @@ class Customer {
       endShape(CLOSE);
       
     }
+  }
+  
+  
+  void drawBagsBig() {
+    float increment = TAU/this.purchased.size();
+    
+    for (int i = 0; i< this.purchased.size(); i++) {
+      
+      float theta = increment*i;
+      
+      noFill();
+      stroke(0);
+      strokeWeight(3);
+      circle(zoomInX(this.x)+4*4.625*cos(theta), zoomInY(this.y)+4*4.625*sin(theta), 4*3.25);
+      
+      strokeWeight(1);
+      fill(this.purchased.get(i).brand.branding);
+      beginShape();
+      vertex(zoomInX(this.x)+4*4*cos(theta)+4*1.5*cos(theta+PI/2), zoomInY(this.y)+4*4*sin(theta)+4*1.5*sin(theta+PI/2));
+      vertex(zoomInX(this.x)+4*4*cos(theta)-4*1.5*cos(theta+PI/2), zoomInY(this.y)+4*4*sin(theta)-4*1.5*sin(theta+PI/2));
+      vertex(zoomInX(this.x)+4*6.5*cos(theta)-4*2*cos(theta+PI/2), zoomInY(this.y)+4*6.5*sin(theta)-4*2*sin(theta+PI/2));
+      vertex(zoomInX(this.x)+4*6.5*cos(theta)+2*4*cos(theta+PI/2), zoomInY(this.y)+4*6.5*sin(theta)+4*2*sin(theta+PI/2));
+      endShape(CLOSE);
+      
+    }
+    
   }
   
   

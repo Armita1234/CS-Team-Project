@@ -396,15 +396,43 @@ class Customer {
   void drawMeSmall() {
     fill(255,0,0);
     strokeWeight(1);
+    stroke(0);
     circle(this.x,this.y,6);
+    this.drawBagsSmall();
   }
   
   void drawMeBig() {
     fill(255,0,0);
     strokeWeight(2.5);
+    stroke(0);
     circle(zoomInX(this.x), zoomInY(this.y), 15);
   }
   
+  
+  //Drawing the shopping bags
+  void drawBagsSmall() {
+    float increment = TAU/this.purchased.size();
+    
+    for (int i = 0; i< this.purchased.size(); i++) {
+      
+      float theta = increment*i;
+      
+      noFill();
+      stroke(0);
+      strokeWeight(1);
+      circle(this.x+4.625*cos(theta), this.y+4.625*sin(theta), 3.25);
+      
+      strokeWeight(0.25);
+      fill(this.purchased.get(i).brand.branding);
+      beginShape();
+      vertex(this.x+4*cos(theta)+1.5*cos(theta+PI/2), this.y+4*sin(theta)+1.5*sin(theta+PI/2));
+      vertex(this.x+4*cos(theta)-1.5*cos(theta+PI/2), this.y+4*sin(theta)-1.5*sin(theta+PI/2));
+      vertex(this.x+6.5*cos(theta)-2*cos(theta+PI/2), this.y+6.5*sin(theta)-2*sin(theta+PI/2));
+      vertex(this.x+6.5*cos(theta)+2*cos(theta+PI/2), this.y+6.5*sin(theta)+2*sin(theta+PI/2));
+      endShape(CLOSE);
+      
+    }
+  }
   
   
   

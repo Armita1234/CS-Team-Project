@@ -12,6 +12,39 @@ float zoomInY(float input) { //Same thing for y-values
 }
 
 
+color switchColor(color c) {
+  float r = red(c);
+  float b = blue(c);
+  float g = green(c);
+  
+  float[] rgbDiff = {0, 0, 0};
+  int ind = 0;
+  
+  for (int i = 0; i < 20; i++) {
+    ind = int(round(random(-0.4, 2.4)));
+    rgbDiff[ind]++;
+  }
+  
+  
+  int addOrSub = 0;
+  while (addOrSub == 0)
+    addOrSub = round(random(-1,1));
+  r += addOrSub*rgbDiff[0];
+  
+  addOrSub = 0;
+  while (addOrSub == 0)
+    addOrSub = round(random(-1,1));
+  g += addOrSub*rgbDiff[0];
+  
+  addOrSub = 0;
+  while (addOrSub == 0)
+    addOrSub = round(random(-1,1));
+  b += addOrSub*rgbDiff[0];
+  
+  return color(r,g,b);
+}
+
+
 
 //GUI Commands
 void showProductMenu() {

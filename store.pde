@@ -6,6 +6,7 @@ class Store {
   boolean isMainStore;
   
   int[] niches = new int[7];
+  color branding;
 
   float inBank;
   float revenue;
@@ -31,11 +32,11 @@ class Store {
   ArrayList<Product> products;
   Patch[] patches;
 //<<<<<<< Updated upstream
-  
+  /*
   Store(String name, float x, float y, int slot, boolean isMainStore) {
     this(name, x, y, slot, isMainStore, 0, 0, 0, 0, 0, 0, 0);
   }
-  
+  */
 //=======
 
 //>>>>>>> Stashed changes
@@ -48,6 +49,7 @@ class Store {
     this.isMainStore = isMainStore;
     
    this.products = new ArrayList<Product>();
+   this.branding = allColours[slot];
     
     int[] tempNiches = {n1,n2,n3,n4,n5,n6,n7};
     this.niches = new int[7];
@@ -151,7 +153,7 @@ class Store {
   } //End of drawStores
 
 void drawStoreLayout(boolean zoomed){
-  fill(255,255,0);
+  fill(this.branding);
   //checkout
   if(this.slot<4){
    layoutRect(91.5, 63, 26, 15, zoomed);

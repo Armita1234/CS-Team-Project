@@ -1,12 +1,17 @@
 //MAIN TAB CODE
 import g4p_controls.*;
 
+float theta = 0;
+
 int numProducts = 1;
 ArrayList<GPanel> productPanels = new ArrayList<GPanel>();  //Using arraylist because it has indexOf method
 GPanel openProductPanel;
 
 Store[] allStores = new Store[8];
 boolean mainStoreOpen = false;
+
+
+color[] allColours = {color(227, 66, 52), color(0, 47, 167), color(154, 185, 60), color(112, 41, 99), color(54, 156, 166), color(198, 134, 42), color(94, 83, 86), color(128, 214, 185)};
 
 ArrayList<Customer> allCustomers = new ArrayList<Customer>();
 PVector[] storeCorners = {new PVector(10,10), new PVector(130,10), new PVector(250,10), new PVector(370,10), new PVector(10,210), new PVector(130,210), new PVector(250,210), new PVector(370,210)};
@@ -142,7 +147,25 @@ void drawBellCurve(float topx, float topy, float graphWidth, float graphHeight, 
   
   stroke(255,0,0,125); //Fourth value makes it semi-transparent so you can still see the graph
   line(topx, topy + graphHeight, topx + graphWidth, topy + graphHeight); //Baseline
-}
+  
+  ///////////////////////////////////////////////////////////////////////////////////////////////////
+  
+  noFill();
+  stroke(0);
+  strokeWeight(3);
+  circle(width/2+46.25*cos(theta), height/2+46.25*sin(theta), 32.5);
+  
+  fill(0,255,0);
+  theta += 0.01;
+  beginShape();
+  vertex(width/2+40*cos(theta)+15*cos(theta+PI/2), height/2+40*sin(theta)+15*sin(theta+PI/2));
+  vertex(width/2+40*cos(theta)-15*cos(theta+PI/2), height/2+40*sin(theta)-15*sin(theta+PI/2));
+  vertex(width/2+65*cos(theta)-20*cos(theta+PI/2), height/2+65*sin(theta)-20*sin(theta+PI/2));
+  vertex(width/2+65*cos(theta)+20*cos(theta+PI/2), height/2+65*sin(theta)+20*sin(theta+PI/2));
+  endShape(CLOSE);
+      
+      
+}  //End of draw
 
 void keyPressed() {
   if (key == ',') {

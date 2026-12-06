@@ -6,6 +6,7 @@ static class Product {
   int initialStock; //Decided by user
   int[] niches; //0-6; covers 7 niches (Change if needed)
   Store brand;
+  color shade;
   
   //Constructor
   Product(String name, float purchaseCost, float sellPrice, int initialStock, int[] nicheValues, Store brand) {
@@ -14,9 +15,13 @@ static class Product {
     this.sellPrice = sellPrice;
     this.initialStock = initialStock;
     this.brand = brand; //Finds which store product is being created in
+    //this.shade = switchColor(this.brand.branding);
     
     //Carrying over niches from gui to product
     this.niches = new int[nicheValues.length];
+    
+    
+    
     
     for(int i = 0; i < nicheValues.length; i++) {
       this.niches[i] = nicheValues[i];
@@ -28,6 +33,8 @@ static class Product {
   float getNicheValues(int values) {
     return this.niches[values];
   }
+  
+  
   
   //void drawMe(float x, float y) {
   //  fill(0);

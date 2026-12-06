@@ -203,7 +203,7 @@ void drawStoreLayout(boolean zoomed){
 
   void addProduct(String productName, float purchaseCost, float salePrice, int quantity, int[] nicheValues) {
     print("Im being called");
-    if (isMainStore && numberOfProducts < 7) {
+    if (numberOfProducts < 7) {
       print("Item is made");
       productNames[numberOfProducts] = productName;
       purchaseCosts[numberOfProducts] = purchaseCost;
@@ -217,7 +217,7 @@ void drawStoreLayout(boolean zoomed){
       products.add(newProduct);
       this.niches = Product.getNicheAverage(this.products);
       
-      printArray(this.niches); //This is a debug check -  remove if you'd like
+      //printArray(this.niches); //This is a debug check -  remove if you'd like
     }
   }
  

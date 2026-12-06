@@ -21,6 +21,7 @@ class Customer {
   float speed;  //.4 to .7
   ArrayList<PVector> destinations;  // z-value of 1 means leavin gthe mall. z-value of 2 means stop to inspect product
   ArrayList<Store> preferences;     // A store is only removed once we've reached the end of it
+  PVector oldDest;
   int freeze;
   
   //Shopping
@@ -127,25 +128,25 @@ class Customer {
   boolean evaluateProduct(Product p) {   //Do we buy this product or not?
     float actualBudget = this.remainingBudget;
     
-    for (Product p : this.cart) {
-      actualBudget -= p.sellPrice;
+    for (Product item : this.cart) {
+      actualBudget -= item.sellPrice;
     }
     
     int score = 0;
     float randomness = random(0,100);
     
-    if (p.sellPrice > this.actualBudget) score -= 999999;   //Don't buy if too expensive
+    if (p.sellPrice > actualBudget) score -= 999999;   //Don't buy if too expensive
     
     for (int i = 0; i < 7; i++) //Interest resonation
       score += p.niches[i]*this.interests[i];
     
-    return ((randomness >= this.responsibility) && score > 250);
+    return ((randomness <= this.responsibility) && score > 50);
   }
   
   
   
   void purchase(Product p) {
-    this.cart.remove(p);
+    //this.cart.remove(p);
     this.purchased.add(p);
     this.remainingBudget -= p.sellPrice;
     
@@ -163,7 +164,7 @@ class Customer {
     if (this.currentStore == null)
       println("Not in a store. ");
     
-    if (this.freeze == 0)
+    else if (this.freeze == 0)
       println("Haven't stopped yet. ");
     
     
@@ -258,7 +259,7 @@ class Customer {
   void determinePath(Store s) {   //Fills in our destinations with a path to move through the store
     ArrayList<PVector> newDests = new ArrayList<PVector>();  //Make a temporary ArrayList to store points
   
-    if (this.timeLeft < 100) {  //Customer is in a hurry. 0, 6, 10, and 12 are our checkpoint patches
+    if (this.timeLeft < 2000) {  //Customer is in a hurry. 0, 6, 10, and 12 are our checkpoint patches
       //Fill newdests with zero vectors
       for (int i = 0; i<8; i++)
         newDests.add(new PVector(0,0));
@@ -273,22 +274,28 @@ class Customer {
       newDests.get(1).set(s.patches[7].getRandomPoint());  newDests.get(1).z = 2;   //The z-value of 2 is so that they no to stop when they arrive there
   
       //Hit patch 8 if store sells 2 or more products
-      if (s.products.size() >= 2)
-        newDests.get(2).set(s.patches[8].getRandomPoint());   newDests.get(2).z = 2;
+      if (s.products.size() >= 2) {
+        newDests.get(2).set(s.patches[8].getRandomPoint());   
+        newDests.get(2).z = 2;
+      }
   
       //Hit patch 9 if store sells 3 or more products
-      if (s.products.size() >= 3)
-        newDests.get(4).set(s.patches[9].getRandomPoint());   newDests.get(4).z = 2;
+      if (s.products.size() >= 3) {
+        newDests.get(4).set(s.patches[9].getRandomPoint());
+        newDests.get(4).z = 2;
+      }
   
       //Hit patch 11 if store sells 4 or more products
-      if (s.products.size() >= 4)
-        newDests.get(6).set(s.patches[11].getRandomPoint());   newDests.get(6).z = 2;
+      if (s.products.size() >= 4) {
+        newDests.get(6).set(s.patches[11].getRandomPoint());   
+        newDests.get(6).z = 2;
+      }
         
     }  //End of small path code
   
   
   
-    else {  //Customer has lots of time. 0, 1, 4, 6, 10, and 12 ar out checkpoints
+    else {  //Customer has lots of time. 0, 1, 4, 6, 10, and 12 are our checkpoints
       //Fill newdests with zero vectors
       for (int i = 0; i<12; i++)
         newDests.add(new PVector(0,0));
@@ -352,7 +359,7 @@ class Customer {
         newDests.get(2).z = 2;
         newDests.get(3).z = 2;
         newDests.get(5).z = 2;
-        newDests.get(11).z = 2;
+        newDests.get(9).z = 2;
       }
       
       
@@ -366,8 +373,8 @@ class Customer {
         newDests.get(2).z = 2;
         newDests.get(3).z = 2;
         newDests.get(5).z = 2;
+        newDests.get(7).z = 2;
         newDests.get(9).z = 2;
-        newDests.get(11).z = 2;
       }
       
     } //End of big path code
@@ -379,23 +386,7 @@ class Customer {
       if (v.x != 0 || v.y != 0)
         this.destinations.add(v);
     }
-    
-    
-    //******************************************************************************************************************************
-    // DELETE THESE LINES ONCE WE FIGURE OUT HOW TO MAKE CUSTOMERS CHECKOUT
-    //******************************************************************************************************************************
-    float why = 0;
-    this.destinations.add(s.patches[13].getRandomPoint());
-    if (s.slot < 4)
-      why = 100;
-    else
-      why = s.y;
-    this.destinations.add(new PVector(random(s.x+50*this.preferences.get(0).scaleX, s.x+70*this.preferences.get(0).scaleX), why));
-    //******************************************************************************************************************************
-    //******************************************************************************************************************************
   
-  
-    
   } //End of determinePath
 
   
@@ -421,27 +412,58 @@ class Customer {
     
     if (this.destinations.size() > 0 && dist(this.x,this.y,this.destinations.get(0).x,this.destinations.get(0).y) < 1) {  //We've arrived at the destination at index 0
       
-      if (this.destinations.get(0).z == 1)  // z-coordinate of 1 means we're leaving the mall
+      oldDest = this.destinations.get(0);
+      this.destinations.remove(oldDest);
+      
+      if (oldDest.z == 1)  // z-coordinate of 1 means we're leaving the mall
         allCustomers.remove(this);
         
       
       else {  //We are staying in the mall!
         
-        if (this.destinations.get(0).z == 2)  //If the point we just arrived at is a non-checkpoint patch point, we stop for 2 seconds to check out the product on the shelf
+        if (oldDest.z == 2)  //If the point we just arrived at is a non-checkpoint patch point, we stop for 2 seconds to check out the product on the shelf
           this.freeze = 120;
+          
+        if (oldDest.z == 3)  //We just arrived at the checkout counter
+          this.freeze = 60;
         
-        this.destinations.remove(this.destinations.get(0)); //Remove the destination we just arrived at
         
         
-        
-        if (this.destinations.size() == 0) {  //Destinations is empty, so we have to set new destinations
+        //Setting new destinations if we have to
+        if (this.destinations.size() == 0) {
         
           //We've just arrived at the mouth of a store and are about to enter
-          if (this.preferences.size() > 1 && this.currentStore == null) {    
+          if (this.preferences.size() > 0 && this.currentStore == null) {    
             this.currentStore = this.preferences.get(0);
             this.determinePath(this.preferences.get(0));
           }
           
+          
+          //We've reached patch 12 of a store. Go to checkout counter if we have stuff in cart, or directly exit the store
+          else if (this.currentStore.patches[12].contains(this.x,this.y)) {
+            
+            println("Reached patch 12. Cart size:", this.cart.size() );
+            
+            float wye;
+            if (this.cart.size() > 0) {   //Go to checkout
+              if (this.currentStore.slot < 4)
+                wye = this.currentStore.y + 57*this.currentStore.scaleY;
+              else
+                wye = this.currentStore.y + 20*this.currentStore.scaleY;
+              this.destinations.add(new PVector(this.currentStore.x + (95.5 + 8*round(random(-0.4,2.4)))*this.currentStore.scaleX, wye, 3));
+            }
+            
+            //Add the following destinations no matter what
+            this.destinations.add(this.currentStore.patches[13].getRandomPoint());
+            
+            float why;
+            if (this.currentStore.slot < 4)
+              why = 100;
+            else
+              why = this.currentStore.y;
+            this.destinations.add(new PVector(random(this.currentStore.x+50*this.currentStore.scaleX, this.currentStore.x+70*this.currentStore.scaleX), why));
+            
+          }
           
           //We've reached the end of a store. Time to set out towards the next one
           else if (this.preferences.size() > 1) {   //We will have a currentStore
@@ -460,7 +482,7 @@ class Customer {
           }
           
           
-          //We've been to every store
+          //We've reached the end of the last store
           else if (this.preferences.size() == 1) {  
             if (this.x >= 250)
               this.destinations.add(new PVector(500,random(100,200),1));
@@ -490,6 +512,27 @@ class Customer {
       this.y += this.vel.y;
     }
     
+    
+    if (this.freeze == 1) {  //Execute commands if we are about to "thaw"
+      
+      if (oldDest.z == 2) {
+        println("inspecting product");
+        if (this.evaluateProduct(this.findProduct())) {
+          this.cart.add(this.findProduct()); 
+          println("added product to cart. cart size:", this.cart.size());
+        }
+      }
+      
+      if (oldDest.z == 3) {
+        for (Product p : this.cart) {
+          this.purchase(p); 
+          println("just made a purchase. I've made", this.purchased.size(), "purchases so far.");
+        }
+        
+        this.cart = new ArrayList<Product>();  //Wipe cart
+      }
+      
+    }  //End of thaw commands
     
   } // End of move
   

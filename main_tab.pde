@@ -95,31 +95,47 @@ void draw() {
     textAlign(CENTER);
     textSize(25);
     text("CONSUMR - SHOPPING MALL", 340, 55);
+    drawBellCurve(770, 290, 260, 130, avgAge, sdAge);
 
     for (int i = 0; i < allStores.length; i++) {
       allStores[i].drawStores();
-    }
-    
+    }    
     
     //Draw all customers
     for (Customer c : allCustomers)
-      c.drawMeSmall();
-      
-
-  }
-  
-
- 
-
+      c.drawMeSmall();      
+  }  
  
 }
 
-float getBellCurve() { //Formula to determine average age, and deviations from it; values will be replaced at the end when GUI is being made
-  int medianAge = 20;
-  int ageDeviation = 30;
+void drawBellCurve(float topx, float topy, float graphWidth, float graphHeight, float avg, float deviation) { //Visually displays the bell curve at the side of the GUI
+  stroke(0);
+  noFill();
+  beginShape(); //Creates a custom shape rather than preset ones
   
-  float finalAge = medianAge + (randomGaussian() * ageDeviation);
-  return finalAge;
+  for(float x = 0; x <= graphWidth; x+= 1) {
+    float value = map(x, 0, graphWidth, 0, 100); //Takes in x (0, graphWidth) and moves it to 0,100
+    
+    //Creating math for the Gaussian Function
+    float exponent = -0.5 * sq((value-avg)/deviation); //Covers the math in the exponent of the function 
+    float normY = exp(exponent); //Actually changes the exponent to an exponent
+    float screenX = topx + x;
+    float screenY = (topy + graphHeight) - (normY * graphHeight); //screenX & screenY graph it
+    
+    vertex(screenX, screenY); //Plots the points down at any given point
+  }
+  endShape(); //Ends the shape, yay
+  
+  //Highlights the vertex of the graph
+  float averageX = topx + map(avg, 0, 100, 0, graphWidth);
+  stroke(255,0,0);
+  
+  line(averageX, topy-5, averageX, topy + graphHeight);
+  textSize(10);
+  text(int(avg), averageX, topy - 10);
+  
+  stroke(255,0,0,125); //Fourth value makes it semi-transparent so you can still see the graph
+  line(topx, topy + graphHeight, topx + graphWidth, topy + graphHeight); //Baseline
 }
 
 void keyPressed() {
@@ -127,7 +143,7 @@ void keyPressed() {
     if (!mainStoreOpen) {
       if (allStores[2].contains(mouseX, mouseY)) {
         mainStoreOpen = true;
-        showProductMenu(); //For this part, it might be the other way around
+        showProductMenu();
       }
     } 
     

@@ -43,6 +43,9 @@ void setup() {
   
   for (Store s : allStores)
     println(s.products.size());
+  
+  println(allStores[0].patches[0].x);
+  println(allStores[0].scaleX);
 }
 
 void draw() {
@@ -101,6 +104,7 @@ void draw() {
     //Draw all customers
     for (Customer c : allCustomers)
       c.drawMeSmall();
+      
 
   }
   

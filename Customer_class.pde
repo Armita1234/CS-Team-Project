@@ -19,9 +19,11 @@ class Customer {
   float x,y;
   PVector vel;
   float speed;  //.4 to .7
-  ArrayList<PVector> destinations;  //z-value of 1 means leavin gthe mall. z-value of 2 means stop to inspect product
-  ArrayList<Store> preferences;
+  ArrayList<PVector> destinations;  // z-value of 1 means leavin gthe mall. z-value of 2 means stop to inspect product
+  ArrayList<Store> preferences;     // A store is only removed once we've reached the end of it
   int freeze;
+  
+  Store currentStore;
   
   
   
@@ -82,12 +84,12 @@ class Customer {
     //Set an initial destination and velocity to the mouth of the first store
     float wye = 0;
     if (this.preferences.get(0).slot < 4)
-      wye = this.preferences.get(0).y + 80;
+      wye = 100;
     else
       wye = this.preferences.get(0).y;
     
-    this.destinations.add(new PVector(random(this.preferences.get(0).x+40, this.preferences.get(0).x+80), random(100,200))); //Go to some point near the store first so we don't stick to walls.
-    this.destinations.add(new PVector(random(this.preferences.get(0).x+40, this.preferences.get(0).x+80), wye)); // Go to door of store
+    this.destinations.add(new PVector(random(this.preferences.get(0).x+50*this.preferences.get(0).scaleX, this.preferences.get(0).x+70*this.preferences.get(0).scaleX), random(120,180))); //Go to some point near the store first so we don't stick to walls.
+    this.destinations.add(new PVector(random(this.preferences.get(0).x+50*this.preferences.get(0).scaleX, this.preferences.get(0).x+70*this.preferences.get(0).scaleX), wye)); // Go to door of store
     
     this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
     this.vel.setMag(this.speed);
@@ -248,10 +250,10 @@ class Customer {
     float why = 0;
     this.destinations.add(s.patches[13].getRandomPoint());
     if (s.slot < 4)
-      why = s.y + 80;
+      why = 100;
     else
       why = s.y;
-    this.destinations.add(new PVector(random(s.x+40, s.x+80), why));
+    this.destinations.add(new PVector(random(s.x+50*this.preferences.get(0).scaleX, s.x+70*this.preferences.get(0).scaleX), why));
     //******************************************************************************************************************************
     //******************************************************************************************************************************
   
@@ -291,17 +293,52 @@ class Customer {
         if (this.destinations.get(0).z == 2)  //If the point we just arrived at is a non-checkpoint patch point, we stop for 2 seconds to check out the product on the shelf
           this.freeze = 120;
         
-        this.destinations.remove(this.destinations.get(0));
+        this.destinations.remove(this.destinations.get(0)); //Remove the destination we just arrived at
         
         
-        if (this.destinations.size() > 0) {  //More destinations to be! We already know where we're going to go next
-          this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
-          this.vel.setMag(this.speed);
-        }
+        
+        if (this.destinations.size() == 0) {  //Destinations is empty, so we have to set new destinations
+        
+          //We've just arrived at the mouth of a store
+          if (this.preferences.size() > 1 && this.currentStore == null) {    
+            this.currentStore = this.preferences.get(0);
+            this.determinePath(this.preferences.get(0));
+          }
+          
+          
+          //We've reached the end of a store. Time to set out towards the next one
+          else if (this.preferences.size() > 1) {   //We will have a currentStore
+            this.preferences.remove(this.preferences.get(0));
+            this.currentStore = null;
+            
+            this.destinations.add(new PVector(this.x, random(120,180)));  //Navigate to the middle of the mall so we don't stick to walls
+            
+            //Add destination to the mouth of the store
+            float why = 0;
+            if (this.preferences.get(0).slot < 4)
+              why = 100;
+            else
+              why = this.preferences.get(0).y;
+            this.destinations.add(new PVector(random(this.preferences.get(0).x+50*this.preferences.get(0).scaleX, this.preferences.get(0).x+70*this.preferences.get(0).scaleX), why));
+          }
+          
+          
+          //We've been to every store
+          else if (this.preferences.size() == 1) {  
+            if (this.x >= 250)
+              this.destinations.add(new PVector(500,random(100,200),1));
+            else
+              this.destinations.add(new PVector(0,random(100,200),1));
+          }
+          
+        } //End of setting new destinations
         
         
-        else if (this.preferences.size() == 8) {  //We have arrived at the first store
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        /*
+        else if (this.preferences.size() == 8) {  //We have arrived at the first store and we have no destinations lined up
           this.determinePath(this.preferences.get(0));
+          this.currentStore = this.preferences.get(0);
           this.preferences.remove(this.preferences.get(0));
           
           this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
@@ -312,6 +349,7 @@ class Customer {
         else if (this.preferences.size() > 1) {  //We have reached the end of a store. Destinations is empty. It's time to set out towards the next one.
           
           this.preferences.remove(this.preferences.get(0));
+          this.currentStore = null;
           
           this.destinations.add(new PVector(this.x, random(120,180)));  //Navigate to the middle of the mall so we don't stick to walls
           
@@ -329,18 +367,17 @@ class Customer {
           this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
           this.vel.setMag(this.speed);
         }
+        */
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         
         
-        else if (this.preferences.size() == 1) {  //We've been to every store
-          if (this.x >= 250)
-            this.destinations.add(new PVector(500,random(100,200),1));
-          else
-            this.destinations.add(new PVector(0,random(100,200),1));
-          
-          this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
-          this.vel.setMag(this.speed);
-        }
-      } //End of if we remain in the mall and have to pick a new destination
+        
+        
+        //Update velocity
+        this.vel = PVector.sub(this.destinations.get(0), new PVector(this.x,this.y));
+        this.vel.setMag(this.speed);
+        
+      } //End of if we remain in the mall
     } //End of if we've arrived at our destination
       
     

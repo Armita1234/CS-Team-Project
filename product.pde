@@ -8,11 +8,12 @@ static class Product {
   Store brand;
   
   //Constructor
-  Product(String name, float purchaseCost, float sellPrice, int initialStock, int[] nicheValues) {
+  Product(String name, float purchaseCost, float sellPrice, int initialStock, int[] nicheValues, Store brand) {
     this.name = name;
     this.purchaseCost = purchaseCost;
     this.sellPrice = sellPrice;
     this.initialStock = initialStock;
+    this.brand = brand; //Finds which store product is being created in
     
     //Carrying over niches from gui to product
     this.niches = new int[nicheValues.length];

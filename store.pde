@@ -213,7 +213,7 @@ void drawStoreLayout(boolean zoomed){
       numberOfProducts++;
       
       print("hey i made a new item");
-      Product newProduct = new Product(productName, purchaseCost, salePrice, quantity, nicheValues);
+      Product newProduct = new Product(productName, purchaseCost, salePrice, quantity, nicheValues, this);
       products.add(newProduct);
       this.niches = Product.getNicheAverage(this.products);
       

@@ -12,7 +12,7 @@ class Customer {
   int age;
   float income;
   int[] interests;
-  float responsibility;
+  float responsibility;             // 0-100, abstains from this percentage of potential purchases
   float timeLeft;
   
   //Movement
@@ -23,7 +23,11 @@ class Customer {
   ArrayList<Store> preferences;     // A store is only removed once we've reached the end of it
   int freeze;
   
+  //Shopping
   Store currentStore;
+  ArrayList<Product> cart;
+  ArrayList<Product> purchased;
+  float remainingBudget;
   
   
   
@@ -36,7 +40,7 @@ class Customer {
     this.name = n;
     this.age = a;
     this.income = inc;
-    this.responsibility = r; // 20-80, abstains from this percentage of potential purchases
+    this.responsibility = r; 
     
     this.x = eks;
     this.y = why;
@@ -55,13 +59,17 @@ class Customer {
     this.interests[5] = i6;
     this.interests[6] = i7;
     
+    this.cart = new ArrayList<Product>();
+    this.purchased = new ArrayList<Product>();
+    this.remainingBudget = (this.income / 100) * (1 - (this.responsibility/200));
+    
     
     //Evaluate stores to create preferences
     this.preferences = new ArrayList<Store>();
     int[] scores = {0,0,0,0,0,0,0,0};
     
     for (int i = 0; i < 8; i++) {   //Fill in scores by evaluating each store individually
-      scores[i] = this.evaluate(allStores[i]);
+      scores[i] = this.evaluateStore(allStores[i]);
     }
     
     
@@ -107,7 +115,7 @@ class Customer {
   //
   //-------------------------------------------------------------------------------------------------------------------
   
-  int evaluate(Store s) {  //Outputs a value between 0 and 500. The high the value, the more the custoemr likes the store
+  int evaluateStore(Store s) {  //Outputs a value between 0 and 500. The high the value, the more the custoemr likes the store
     int total = 0;
     for (int i = 0; i < this.interests.length; i++) {
       total += this.interests[i]*s.niches[i];
@@ -115,6 +123,125 @@ class Customer {
     return total;
   }
   
+  
+  boolean evaluateProduct(Product p) {   //Do we buy this product or not?
+    
+    int score = 0;
+    float randomness = random(0,100);
+    
+    if (p.sellPrice > this.remainingBudget) score -= 999999;   //Don't buy if too expensive
+    
+    for (int i = 0; i < 7; i++) //Interest resonation
+      score += p.niches[i]*this.interests[i];
+    
+    return ((randomness >= this.responsibility) && score > 250);
+  }
+  
+  
+  
+  void checkout() {
+    for (Product p : this.cart) {
+      
+    }
+  }
+  
+  
+  Product findProduct() {  //Find out which product we're currently looking at. Runs inside move.
+    Product output = null;
+    int ourPatchIndex = -1;
+    
+    if (this.currentStore == null)
+      println("Not in a store. ");
+    
+    if (this.freeze == 0)
+      println("Haven't stopped yet. ");
+    
+    
+    else {
+      
+      //Find which patch we're in
+      for (int i = 0; i < this.currentStore.patches.length; i++) {
+        if (this.currentStore.patches[i].contains(this.x,this.y)) {
+          ourPatchIndex = i;
+          break;
+        }
+      } //End of finding ourPatchIndex
+      
+      if (ourPatchIndex == -1)
+        println("ourPatchIndex is -1");
+      
+      
+      //See which product corresponds to our patch depending on variety of store
+      
+      if (this.currentStore.products.size() == 1)
+        output = this.currentStore.products.get(0);
+      
+      if (this.currentStore.products.size() == 2) {
+        if (ourPatchIndex == 2 || ourPatchIndex == 3 || ourPatchIndex == 5 || ourPatchIndex == 7)
+          output = this.currentStore.products.get(0);
+        else if (ourPatchIndex == 8 || ourPatchIndex == 9 || ourPatchIndex == 11)
+          output = this.currentStore.products.get(1);
+      }
+      
+      if (this.currentStore.products.size() == 3) {
+        if (ourPatchIndex == 2 || ourPatchIndex == 3 || ourPatchIndex == 7)
+          output = this.currentStore.products.get(0);
+        else if (ourPatchIndex == 8 || ourPatchIndex == 11)
+          output = this.currentStore.products.get(1);
+        else if (ourPatchIndex == 5 || ourPatchIndex == 9)
+          output = this.currentStore.products.get(2);
+      }
+      
+      if (this.currentStore.products.size() == 4) {
+        if (ourPatchIndex == 2 || ourPatchIndex == 8)
+          output = this.currentStore.products.get(0);
+        else if (ourPatchIndex == 3 || ourPatchIndex == 7)
+          output = this.currentStore.products.get(1);
+        else if (ourPatchIndex == 5 || ourPatchIndex == 9)
+          output = this.currentStore.products.get(2);
+        else if (ourPatchIndex == 11)
+          output = this.currentStore.products.get(3);
+      }
+      
+      if (this.currentStore.products.size() == 5) {
+        if (ourPatchIndex == 3 || ourPatchIndex == 7)
+          output = this.currentStore.products.get(0);
+        else if (ourPatchIndex == 11)
+          output = this.currentStore.products.get(1);
+        else if (ourPatchIndex == 5 || ourPatchIndex == 9)
+          output = this.currentStore.products.get(2);
+        else if (ourPatchIndex == 8)
+          output = this.currentStore.products.get(3);
+        else if (ourPatchIndex == 2)
+          output = this.currentStore.products.get(4);
+      }
+      
+      
+      if (this.currentStore.products.size() == 6) {
+        if (ourPatchIndex == 3 || ourPatchIndex == 7)
+          output = this.currentStore.products.get(0);
+        else if (ourPatchIndex == 11)
+          output = this.currentStore.products.get(1);
+        else if (ourPatchIndex == 9)
+          output = this.currentStore.products.get(2);
+        else if (ourPatchIndex == 8)
+          output = this.currentStore.products.get(3);
+        else if (ourPatchIndex == 2)
+          output = this.currentStore.products.get(4);
+        else if (ourPatchIndex == 5)
+          output = this.currentStore.products.get(5);
+      }
+      
+      
+    }  //End of else (finding output)
+    
+    
+    if (output == null)
+      println("Couldn't find output.");
+    
+    return output;
+    
+  } //End of findProduct
   
   
   

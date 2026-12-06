@@ -5,6 +5,7 @@ static class Product {
   float sellPrice;
   int initialStock; //Decided by user
   int[] niches; //0-6; covers 7 niches (Change if needed)
+  Store brand;
   
   //Constructor
   Product(String name, float purchaseCost, float sellPrice, int initialStock, int[] nicheValues) {

@@ -33,6 +33,10 @@ class Patch {
     return new PVector(x,y);
   }
   
+  boolean contains(float eks, float why) {
+    return (this.x <= eks && this.x+this.w >= eks && this.y <= why && this.y+this.h >= why);
+  }
+  
   
   //2 different drawMe methods
   

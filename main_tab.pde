@@ -9,6 +9,7 @@ GPanel openProductPanel;
 
 Store[] allStores = new Store[8];
 boolean mainStoreOpen = false;
+boolean createProductOpen = false;
 
 
 color[] allColours = {color(227, 66, 52), color(0, 47, 167), color(154, 185, 60), color(112, 41, 99), color(54, 156, 166), color(198, 134, 42), color(94, 83, 86), color(128, 214, 185)};
@@ -31,7 +32,7 @@ void setup() {
   createGUI();
   
   //Open product menu if we start in expanded
-  if (mainStoreOpen)
+  if (createProductOpen)
     showProductMenu();
   else
     hideProductMenu();
@@ -90,6 +91,13 @@ void draw() {
     }
     
   } //End of zoomed in view logic
+  
+  else if (createProductOpen) {
+    fill(255);
+    rect(0,0,width,height);
+    fill(0);
+    text("Create New Product:", 100,25);
+  }
   
   
   else {
@@ -168,12 +176,23 @@ void keyPressed() {
     if (!mainStoreOpen) {
       if (allStores[2].contains(mouseX, mouseY)) {
         mainStoreOpen = true;
-        showProductMenu();
+        createProductOpen = false;
+        hideProductMenu();
       }
     } 
     
     else {
       mainStoreOpen = false;
+    }
+  }
+  if (key == ']') {
+    if (!createProductOpen) {
+      createProductOpen = true;
+      mainStoreOpen = false;
+      showProductMenu();
+    }
+    else {
+      createProductOpen = false;
       hideProductMenu();
     }
   }

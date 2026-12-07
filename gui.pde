@@ -59,6 +59,9 @@ public void healthSlider_change(GCustomSlider source, GEvent event) { //_CODE_:h
 } //_CODE_:healthSlider:451312:
 
 public void complete_click(GButton source, GEvent event) { //_CODE_:complete:684542:
+  mainStoreOpen = true;
+  createProductOpen = false; 
+  hideProductMenu(); //Closes the window & GUI after creating a product
   String pName = nameField.getText();
   float pCost = float(costField.getText());
   float pPrice = float(priceField.getText());

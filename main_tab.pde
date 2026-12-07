@@ -1,8 +1,6 @@
 //MAIN TAB CODE
 import g4p_controls.*;
 
-float theta = 0;
-
 int numProducts = 1;
 ArrayList<GPanel> productPanels = new ArrayList<GPanel>();  //Using arraylist because it has indexOf method
 GPanel openProductPanel;
@@ -121,7 +119,7 @@ void draw() {
     for (Customer c : allCustomers)
       c.drawMeSmall();      
   }  
-}
+} //End of Draw Tab
 
 void drawBellCurve(float topx, float topy, float graphWidth, float graphHeight, float avg, float deviation) { //Visually displays the bell curve at the side of the GUI
   stroke(0);
@@ -150,26 +148,9 @@ void drawBellCurve(float topx, float topy, float graphWidth, float graphHeight, 
   text(int(avg), averageX, topy - 10);
   
   stroke(255,0,0,125); //Fourth value makes it semi-transparent so you can still see the graph
-  line(topx, topy + graphHeight, topx + graphWidth, topy + graphHeight); //Baseline
-  
-  ///////////////////////////////////////////////////////////////////////////////////////////////////
-  
-  noFill();
-  stroke(0);
-  strokeWeight(3);
-  circle(width/2+46.25*cos(theta), height/2+46.25*sin(theta), 32.5);
-  
-  fill(0,255,0);
-  theta += 0.01;
-  beginShape();
-  vertex(width/2+40*cos(theta)+15*cos(theta+PI/2), height/2+40*sin(theta)+15*sin(theta+PI/2));
-  vertex(width/2+40*cos(theta)-15*cos(theta+PI/2), height/2+40*sin(theta)-15*sin(theta+PI/2));
-  vertex(width/2+65*cos(theta)-20*cos(theta+PI/2), height/2+65*sin(theta)-20*sin(theta+PI/2));
-  vertex(width/2+65*cos(theta)+20*cos(theta+PI/2), height/2+65*sin(theta)+20*sin(theta+PI/2));
-  endShape(CLOSE);
+  line(topx, topy + graphHeight, topx + graphWidth, topy + graphHeight); //Baseline  
       
-      
-}  //End of draw
+} 
 
 void keyPressed() {
   if (key == ',') {

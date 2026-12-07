@@ -50,7 +50,7 @@ class Customer {
     this.speed = random(0.4,0.7);
     this.destinations = new ArrayList<PVector>();
     
-    this.timeLeft = round(random(12000,30000)); //Number of frames they have, corresponds to 200-500 seconds
+    this.timeLeft = round(random(6000,7200)); //Number of frames they have, corresponds to 100-120 seconds
     
     this.interests = new int[7];
     this.interests[0] = i1;
@@ -261,7 +261,7 @@ class Customer {
   void determinePath(Store s) {   //Fills in our destinations with a path to move through the store
     ArrayList<PVector> newDests = new ArrayList<PVector>();  //Make a temporary ArrayList to store points
   
-    if (this.timeLeft < 2000) {  //Customer is in a hurry. 0, 6, 10, and 12 are our checkpoint patches
+    if (this.timeLeft < 1800) {  //Customer is in a hurry. 0, 6, 10, and 12 are our checkpoint patches
       //Fill newdests with zero vectors
       for (int i = 0; i<8; i++)
         newDests.add(new PVector(0,0));

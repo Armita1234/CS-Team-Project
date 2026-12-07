@@ -542,7 +542,7 @@ class Customer {
           //We've reached the end of the last store
           else if (this.preferences.size() == 1) {  
             if (this.x >= 250)
-              this.destinations.add(new PVector(500,random(100,200),1));
+              this.destinations.add(new PVector(750,random(100,200),1));
             else
               this.destinations.add(new PVector(0,random(100,200),1));
           }

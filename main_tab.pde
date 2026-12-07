@@ -60,8 +60,7 @@ void setup() {
 }
 
 void draw() {
-  
-  
+
   //Customer stuff
   if (allCustomers.size() < 20)
     allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), randomGaussian()*sdInc+avgInc, randomGaussian()*sdRes+avgRes, round(random(0,1))*750, random(150,300), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10))));
@@ -82,7 +81,6 @@ void draw() {
     
     
   
-  
   if (mainStoreOpen) {
     allStores[2].drawInterior();
     
@@ -91,12 +89,11 @@ void draw() {
         c.drawMeBig();
     }
     
-    
   } //End of zoomed in view logic
   
   
   else {
-    background(225);
+    background(243, 233, 220);
     fill(255);
     strokeWeight(2);
     rect(750,0,1050,450);
@@ -116,7 +113,6 @@ void draw() {
     for (Customer c : allCustomers)
       c.drawMeSmall();      
   }  
- 
 }
 
 void drawBellCurve(float topx, float topy, float graphWidth, float graphHeight, float avg, float deviation) { //Visually displays the bell curve at the side of the GUI

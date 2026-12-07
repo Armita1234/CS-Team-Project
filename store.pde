@@ -110,13 +110,13 @@ class Store {
   void drawStores() {
     
     stroke(0);
-    strokeWeight(2);
+    strokeWeight(1);
     
     if (isMainStore) {
       fill(255, 210, 100);
     }
     else {
-      fill(190, 195, 205);
+      fill(233, 212, 145);
     }
     
     rect(x, y, storeWidth, storeHeight);
@@ -135,21 +135,7 @@ class Store {
       for (Patch p : this.patches)
         p.drawMeSmall();
     }
-    
-    
-    //Text
-    fill(0);
-    textAlign(CENTER);
-    textSize(13);
-    text(name, x + storeWidth/2, y + 25);
-    
-    if (isMainStore) {
-      textSize(11);
-      text("YOUR STORE", x + storeWidth/2, y + 60);
-    }
-    
-    
-    
+
   } //End of drawStores
 
 void drawStoreLayout(boolean zoomed){
@@ -164,7 +150,9 @@ void drawStoreLayout(boolean zoomed){
   }
    
    //shelves
-   fill(180,180,255);
+
+   strokeWeight(1);
+   fill(137, 87, 55);
    if(this.slot<4){
     layoutRect(0, 15, 12, 50, zoomed);
     layoutRect(36, 30, 12, 30, zoomed);
@@ -267,8 +255,8 @@ void drawStoreLayout(boolean zoomed){
       return;
     }
     
-    background(235);
-    
+    background(243, 233, 220);
+
     
     //Walls
     stroke(0);

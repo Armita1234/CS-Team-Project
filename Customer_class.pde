@@ -261,7 +261,7 @@ class Customer {
   void determinePath(Store s) {   //Fills in our destinations with a path to move through the store
     ArrayList<PVector> newDests = new ArrayList<PVector>();  //Make a temporary ArrayList to store points
   
-    if (this.timeLeft < 1800) {  //Customer is in a hurry. 0, 6, 10, and 12 are our checkpoint patches
+    if (this.timeLeft < 2400) {  //Customer is in a hurry. 0, 6, 10, and 12 are our checkpoint patches
       //Fill newdests with zero vectors
       for (int i = 0; i<8; i++)
         newDests.add(new PVector(0,0));

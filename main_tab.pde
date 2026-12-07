@@ -18,7 +18,7 @@ color[] allColours = {color(227, 66, 52), color(0, 47, 167), color(154, 185, 60)
 
 ArrayList<Customer> allCustomers = new ArrayList<Customer>();
 PVector[] storeCorners = {new PVector(10,10), new PVector(130,10), new PVector(250,10), new PVector(370,10), new PVector(10,210), new PVector(130,210), new PVector(250,210), new PVector(370,210)};
-boolean drawPatches = true;
+boolean drawPatches = false;
 boolean showLayouts = true;
 
 
@@ -73,10 +73,32 @@ void draw() {
     c.timeLeft--;
     
     if (c.timeLeft <= 1) {   //Out of time
-      if (c.x >= 250)
-        c.destinations.add(new PVector(500,random(100,200),1));
-      else
+      if (c.x >= 250) {
+        if (c.currentStore != null) { //Exit store first
+          c.destinations.add(c.currentStore.patches[12].getRandomPoint());
+          c.destinations.add(c.currentStore.patches[13].getRandomPoint());
+          float why = 0;
+          if (c.currentStore.slot < 4)
+            why = 100;
+          else
+            why = c.currentStore.y;
+          c.destinations.add(new PVector(random(c.currentStore.x+50*c.currentStore.scaleX, c.currentStore.x+70*c.currentStore.scaleX), why));
+        }
+        c.destinations.add(new PVector(750,random(100,200),1));
+      }
+      else {
+        if (c.currentStore != null) { //Exit store first
+          c.destinations.add(c.currentStore.patches[12].getRandomPoint());
+          c.destinations.add(c.currentStore.patches[13].getRandomPoint());
+          float why = 0;
+          if (c.currentStore.slot < 4)
+            why = 100;
+          else
+            why = c.currentStore.y;
+          c.destinations.add(new PVector(random(c.currentStore.x+50*c.currentStore.scaleX, c.currentStore.x+70*c.currentStore.scaleX), why));
+        }
         c.destinations.add(new PVector(0,random(100,200),1));
+      }
     }
     
     c.move(); //Notice how drawMe isn't here. That's because we draw differently depending on the view

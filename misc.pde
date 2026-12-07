@@ -80,7 +80,7 @@ void showProductMenu() {
   homeLabel.setVisible(true);
   artsLabel.setVisible(true);
   healthLabel.setVisible(true);
-  nicheLabel.setVisible(false);
+  nicheLabel.setVisible(true);
   
 }
 

@@ -116,7 +116,7 @@ void draw() {
     textAlign(CENTER);
     textSize(25);
     text("CONSUMR - SHOPPING MALL", 340, 55);
-    drawBellCurve(770, 290, 260, 130, avgAge, sdAge);
+    drawBellCurve(770, 260, 260, 130, avgAge, sdAge);
 
     for (int i = 0; i < allStores.length; i++) {
       allStores[i].drawStores();
@@ -126,7 +126,7 @@ void draw() {
     for (Customer c : allCustomers)
       c.drawMeSmall();      
   }  
-}
+} //End of Draw
 
 void drawBellCurve(float topx, float topy, float graphWidth, float graphHeight, float avg, float deviation) { //Visually displays the bell curve at the side of the GUI
   stroke(0);
@@ -156,24 +156,7 @@ void drawBellCurve(float topx, float topy, float graphWidth, float graphHeight, 
   
   stroke(255,0,0,125); //Fourth value makes it semi-transparent so you can still see the graph
   line(topx, topy + graphHeight, topx + graphWidth, topy + graphHeight); //Baseline
-  
-  ///////////////////////////////////////////////////////////////////////////////////////////////////
-  
-  noFill();
-  stroke(0);
-  strokeWeight(3);
-  circle(width/2+46.25*cos(theta), height/2+46.25*sin(theta), 32.5);
-  
-  fill(0,255,0);
-  theta += 0.01;
-  beginShape();
-  vertex(width/2+40*cos(theta)+15*cos(theta+PI/2), height/2+40*sin(theta)+15*sin(theta+PI/2));
-  vertex(width/2+40*cos(theta)-15*cos(theta+PI/2), height/2+40*sin(theta)-15*sin(theta+PI/2));
-  vertex(width/2+65*cos(theta)-20*cos(theta+PI/2), height/2+65*sin(theta)-20*sin(theta+PI/2));
-  vertex(width/2+65*cos(theta)+20*cos(theta+PI/2), height/2+65*sin(theta)+20*sin(theta+PI/2));
-  endShape(CLOSE);
-      
-      
+ 
 }  //End of draw
 
 void keyPressed() {

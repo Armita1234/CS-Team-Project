@@ -14,51 +14,51 @@
  * =========================================================
  */
 
-public void nameField_change(GTextField source, GEvent event) { //_CODE_:nameField:341755:
-  println("changing name");
-} //_CODE_:nameField:341755:
+public void nextField_change(GTextField source, GEvent event) { //_CODE_:nameField:556737:
+  println("nameField - GTextField >> GEvent." + event + " @ " + millis());
+} //_CODE_:nameField:556737:
 
-public void stockField_change(GTextField source, GEvent event) { //_CODE_:stockField:381006:
-  println("changing stock");
-} //_CODE_:stockField:381006:
+public void stockField_change(GTextField source, GEvent event) { //_CODE_:stockField:507264:
+  println("stockField - GTextField >> GEvent." + event + " @ " + millis());
+} //_CODE_:stockField:507264:
 
-public void costField_change(GTextField source, GEvent event) { //_CODE_:costField:705779:
-  println("changing cost to buy");
-} //_CODE_:costField:705779:
+public void priceField_change(GTextField source, GEvent event) { //_CODE_:priceField:812066:
+  println("priceField - GTextField >> GEvent." + event + " @ " + millis());
+} //_CODE_:priceField:812066:
 
-public void priceField_change(GTextField source, GEvent event) { //_CODE_:priceField:272314:
-  println("changing selling price");
-} //_CODE_:priceField:272314:
+public void costField_change(GTextField source, GEvent event) { //_CODE_:costField:386343:
+  println("costField - GTextField >> GEvent." + event + " @ " + millis());
+} //_CODE_:costField:386343:
 
-public void techSlider_change(GCustomSlider source, GEvent event) { //_CODE_:techSlider:948175:
-  println("tech");
-} //_CODE_:techSlider:948175:
+public void techSlider_change(GCustomSlider source, GEvent event) { //_CODE_:techSlider:314750:
+  println("techSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+} //_CODE_:techSlider:314750:
 
-public void entertainmentSlider_change(GCustomSlider source, GEvent event) { //_CODE_:entertainmentSlider:233612:
-  println("ent");
-} //_CODE_:entertainmentSlider:233612:
+public void entertainmentSlider_change(GCustomSlider source, GEvent event) { //_CODE_:entertainmentSlider:463087:
+  println("entertainmentSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+} //_CODE_:entertainmentSlider:463087:
 
-public void sportsSlider_change(GCustomSlider source, GEvent event) { //_CODE_:sportsSlider:637641:
-  println("sports");
-} //_CODE_:sportsSlider:637641:
+public void sportsSlider_change(GCustomSlider source, GEvent event) { //_CODE_:sportsSlider:279920:
+  println("sportsSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+} //_CODE_:sportsSlider:279920:
 
-public void fashionSlider_change(GCustomSlider source, GEvent event) { //_CODE_:fashionSlider:294719:
-  println("fashion");
-} //_CODE_:fashionSlider:294719:
+public void fashionSlider_change(GCustomSlider source, GEvent event) { //_CODE_:fashionSlider:911812:
+  println("fashionSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+} //_CODE_:fashionSlider:911812:
 
-public void homeSlider_change1(GCustomSlider source, GEvent event) { //_CODE_:homeSlider:615146:
-  println("home");
-} //_CODE_:homeSlider:615146:
+public void homeSlider_change(GCustomSlider source, GEvent event) { //_CODE_:homeSlider:852975:
+  println("homeSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+} //_CODE_:homeSlider:852975:
 
-public void artsSlider_change(GCustomSlider source, GEvent event) { //_CODE_:artsSlider:411991:
-  println("arts");
-} //_CODE_:artsSlider:411991:
+public void artsSlider_change(GCustomSlider source, GEvent event) { //_CODE_:artsSlider:870433:
+  println("artsSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+} //_CODE_:artsSlider:870433:
 
-public void healthSlider_change(GCustomSlider source, GEvent event) { //_CODE_:healthSlider:451312:
-  println("health");
-} //_CODE_:healthSlider:451312:
+public void healthSlider_change(GCustomSlider source, GEvent event) { //_CODE_:healthSlider:408715:
+  println("healthSlider - GCustomSlider >> GEvent." + event + " @ " + millis());
+} //_CODE_:healthSlider:408715:
 
-public void complete_click(GButton source, GEvent event) { //_CODE_:complete:684542:
+public void complete_click(GButton source, GEvent event) { //_CODE_:complete:402119:
   mainStoreOpen = true;
   createProductOpen = false; 
   hideProductMenu(); //Closes the window & GUI after creating a product
@@ -83,7 +83,7 @@ public void complete_click(GButton source, GEvent event) { //_CODE_:complete:684
     priceField.setText("");
     stockField.setText("");
     
-} //_CODE_:complete:684542:
+} //_CODE_:complete:402119:
 
 
 
@@ -94,24 +94,27 @@ public void createGUI(){
   G4P.setGlobalColorScheme(GCScheme.BLUE_SCHEME);
   G4P.setMouseOverEnabled(false);
   surface.setTitle("Sketch Window");
-  nameField = new GTextField(this, 25, 25, 200, 30, G4P.SCROLLBARS_NONE);
-  nameField.setText("Change Product Name");
-  nameField.setPromptText("Change Product Name Here");
+  nameField = new GTextField(this, 50, 50, 200, 30, G4P.SCROLLBARS_NONE);
+  nameField.setPromptText("Change Prooduct Name Here...");
   nameField.setOpaque(true);
-  nameField.addEventHandler(this, "nameField_change");
-  stockField = new GTextField(this, 230, 25, 200, 30, G4P.SCROLLBARS_NONE);
-  stockField.setPromptText("Change Stock Here.. (ex. 200)");
+  nameField.addEventHandler(this, "nextField_change");
+  stockField = new GTextField(this, 300, 50, 200, 30, G4P.SCROLLBARS_NONE);
+  stockField.setPromptText("Change Stock # Here... (i.e. 50)");
   stockField.setOpaque(true);
   stockField.addEventHandler(this, "stockField_change");
-  costField = new GTextField(this, 230, 60, 200, 30, G4P.SCROLLBARS_NONE);
-  costField.setPromptText("Change Cost To Buy Here.. (ex. 50)");
-  costField.setOpaque(true);
-  costField.addEventHandler(this, "costField_change");
-  priceField = new GTextField(this, 25, 60, 200, 30, G4P.SCROLLBARS_NONE);
-  priceField.setPromptText("Change Price Here.. (ex. 25)");
+  priceField = new GTextField(this, 50, 100, 200, 30, G4P.SCROLLBARS_NONE);
+  priceField.setPromptText("Change Sell Cost Here... (i.e. 29.99)");
   priceField.setOpaque(true);
   priceField.addEventHandler(this, "priceField_change");
-  techSlider = new GCustomSlider(this, 25, 125, 200, 45, "grey_blue");
+  costField = new GTextField(this, 300, 100, 200, 30, G4P.SCROLLBARS_NONE);
+  costField.setPromptText("Change Purchase Cost Here...");
+  costField.setOpaque(true);
+  costField.addEventHandler(this, "costField_change");
+  nicheLabel = new GLabel(this, 175, 150, 200, 20);
+  nicheLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  nicheLabel.setText("Change Category Appeals Here...");
+  nicheLabel.setOpaque(false);
+  techSlider = new GCustomSlider(this, 50, 200, 200, 30, "grey_blue");
   techSlider.setShowValue(true);
   techSlider.setShowLimits(true);
   techSlider.setLimits(5, 0, 10);
@@ -121,7 +124,7 @@ public void createGUI(){
   techSlider.setNumberFormat(G4P.INTEGER, 0);
   techSlider.setOpaque(false);
   techSlider.addEventHandler(this, "techSlider_change");
-  entertainmentSlider = new GCustomSlider(this, 230, 125, 200, 45, "grey_blue");
+  entertainmentSlider = new GCustomSlider(this, 300, 200, 200, 30, "grey_blue");
   entertainmentSlider.setShowValue(true);
   entertainmentSlider.setShowLimits(true);
   entertainmentSlider.setLimits(5, 0, 10);
@@ -131,7 +134,7 @@ public void createGUI(){
   entertainmentSlider.setNumberFormat(G4P.INTEGER, 0);
   entertainmentSlider.setOpaque(false);
   entertainmentSlider.addEventHandler(this, "entertainmentSlider_change");
-  sportsSlider = new GCustomSlider(this, 25, 185, 200, 45, "grey_blue");
+  sportsSlider = new GCustomSlider(this, 50, 260, 200, 30, "grey_blue");
   sportsSlider.setShowValue(true);
   sportsSlider.setShowLimits(true);
   sportsSlider.setLimits(5, 0, 10);
@@ -141,17 +144,18 @@ public void createGUI(){
   sportsSlider.setNumberFormat(G4P.INTEGER, 0);
   sportsSlider.setOpaque(false);
   sportsSlider.addEventHandler(this, "sportsSlider_change");
-  fashionSlider = new GCustomSlider(this, 230, 185, 200, 45, "grey_blue");
+  fashionSlider = new GCustomSlider(this, 300, 260, 200, 30, "grey_blue");
   fashionSlider.setShowValue(true);
   fashionSlider.setShowLimits(true);
-  fashionSlider.setNbrTicks(11);
   fashionSlider.setLimits(5, 0, 10);
+  fashionSlider.setNbrTicks(11);
   fashionSlider.setStickToTicks(true);
   fashionSlider.setShowTicks(true);
   fashionSlider.setNumberFormat(G4P.INTEGER, 0);
+  fashionSlider.setLocalColorScheme(GCScheme.DECIMAL);
   fashionSlider.setOpaque(false);
   fashionSlider.addEventHandler(this, "fashionSlider_change");
-  homeSlider = new GCustomSlider(this, 25, 245, 200, 45, "grey_blue");
+  homeSlider = new GCustomSlider(this, 50, 320, 200, 30, "grey_blue");
   homeSlider.setShowValue(true);
   homeSlider.setShowLimits(true);
   homeSlider.setLimits(5, 0, 10);
@@ -160,8 +164,8 @@ public void createGUI(){
   homeSlider.setShowTicks(true);
   homeSlider.setNumberFormat(G4P.INTEGER, 0);
   homeSlider.setOpaque(false);
-  homeSlider.addEventHandler(this, "homeSlider_change1");
-  artsSlider = new GCustomSlider(this, 230, 245, 200, 45, "grey_blue");
+  homeSlider.addEventHandler(this, "homeSlider_change");
+  artsSlider = new GCustomSlider(this, 300, 320, 200, 30, "grey_blue");
   artsSlider.setShowValue(true);
   artsSlider.setShowLimits(true);
   artsSlider.setLimits(5, 0, 10);
@@ -171,7 +175,7 @@ public void createGUI(){
   artsSlider.setNumberFormat(G4P.INTEGER, 0);
   artsSlider.setOpaque(false);
   artsSlider.addEventHandler(this, "artsSlider_change");
-  healthSlider = new GCustomSlider(this, 25, 305, 200, 45, "grey_blue");
+  healthSlider = new GCustomSlider(this, 50, 380, 200, 30, "grey_blue");
   healthSlider.setShowValue(true);
   healthSlider.setShowLimits(true);
   healthSlider.setLimits(5, 0, 10);
@@ -181,39 +185,35 @@ public void createGUI(){
   healthSlider.setNumberFormat(G4P.INTEGER, 0);
   healthSlider.setOpaque(false);
   healthSlider.addEventHandler(this, "healthSlider_change");
-  complete = new GButton(this, 230, 305, 200, 45);
-  complete.setText("Create Product");
+  complete = new GButton(this, 300, 380, 200, 30);
+  complete.setText("Face text");
   complete.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   complete.addEventHandler(this, "complete_click");
-  nicheLabel = new GLabel(this, 25, 95, 405, 20);
-  nicheLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
-  nicheLabel.setText("Change your Niche Values here");
-  nicheLabel.setOpaque(false);
-  techLabel = new GLabel(this, 25, 110, 200, 20);
+  techLabel = new GLabel(this, 50, 180, 200, 20);
   techLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   techLabel.setText("Technology");
   techLabel.setOpaque(false);
-  entertainmentLabel = new GLabel(this, 230, 110, 200, 20);
+  entertainmentLabel = new GLabel(this, 300, 180, 200, 20);
   entertainmentLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   entertainmentLabel.setText("Entertainment");
   entertainmentLabel.setOpaque(false);
-  sportsLabel = new GLabel(this, 25, 170, 200, 20);
+  sportsLabel = new GLabel(this, 50, 240, 200, 20);
   sportsLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   sportsLabel.setText("Sports");
   sportsLabel.setOpaque(false);
-  fashionLabel = new GLabel(this, 230, 170, 200, 20);
+  fashionLabel = new GLabel(this, 300, 240, 200, 20);
   fashionLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   fashionLabel.setText("Fashion");
   fashionLabel.setOpaque(false);
-  homeLabel = new GLabel(this, 25, 230, 200, 20);
+  homeLabel = new GLabel(this, 50, 300, 200, 20);
   homeLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   homeLabel.setText("Home");
   homeLabel.setOpaque(false);
-  artsLabel = new GLabel(this, 230, 230, 200, 20);
+  artsLabel = new GLabel(this, 300, 300, 200, 20);
   artsLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   artsLabel.setText("Arts");
   artsLabel.setOpaque(false);
-  healthLabel = new GLabel(this, 25, 290, 200, 20);
+  healthLabel = new GLabel(this, 50, 360, 200, 20);
   healthLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   healthLabel.setText("Health");
   healthLabel.setOpaque(false);
@@ -223,8 +223,9 @@ public void createGUI(){
 // autogenerated do not edit
 GTextField nameField; 
 GTextField stockField; 
-GTextField costField; 
 GTextField priceField; 
+GTextField costField; 
+GLabel nicheLabel; 
 GCustomSlider techSlider; 
 GCustomSlider entertainmentSlider; 
 GCustomSlider sportsSlider; 
@@ -233,7 +234,6 @@ GCustomSlider homeSlider;
 GCustomSlider artsSlider; 
 GCustomSlider healthSlider; 
 GButton complete; 
-GLabel nicheLabel; 
 GLabel techLabel; 
 GLabel entertainmentLabel; 
 GLabel sportsLabel; 

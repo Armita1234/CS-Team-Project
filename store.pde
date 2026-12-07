@@ -138,41 +138,42 @@ class Store {
 
   } //End of drawStores
 
-void drawStoreLayout(boolean zoomed){
-  fill(this.branding);
-  //checkout
-  if(this.slot<4){
-   layoutRect(91.5, 63, 26, 15, zoomed);
-  }
-   
-  else{
-   layoutRect(91.5, 2, 26, 15, zoomed);
-  }
-   
-   //shelves
-
-   strokeWeight(1);
-   fill(137, 87, 55);
-   if(this.slot<4){
-    layoutRect(0, 15, 12, 50, zoomed);
-    layoutRect(36, 30, 12, 30, zoomed);
-    layoutRect(72, 30, 12, 20, zoomed);
-    layoutRect(18, 0, 40, 12, zoomed);
-    layoutRect(62, 0, 40, 12, zoomed);
-    layoutRect(108, 15, 12, 35, zoomed);
-   }
-
-  else{
-    layoutRect(0, 15, 12, 50, zoomed);
-    layoutRect(36, 20, 12, 30, zoomed);
-    layoutRect(72, 30, 12, 20, zoomed);
-    layoutRect(18, 68, 40, 12, zoomed);
-    layoutRect(62, 68, 40, 12, zoomed);
-    layoutRect(108, 30, 12, 35, zoomed);
-  }
- 
+  void drawStoreLayout(boolean zoomed){
+    fill(this.branding);
+    //checkout
+    if(this.slot<4){
+     layoutRect(91.5, 63, 26, 15, zoomed);
+    }
+     
+    else{
+     layoutRect(91.5, 2, 26, 15, zoomed);
+    }
+     
+     //shelves
   
-}
+     strokeWeight(1);
+     fill(137, 87, 55);
+     if(this.slot<4){
+      layoutRect(0, 15, 12, 50, zoomed);
+      layoutRect(36, 30, 12, 30, zoomed);
+      layoutRect(72, 30, 12, 20, zoomed);
+      layoutRect(18, 0, 40, 12, zoomed);
+      layoutRect(62, 0, 40, 12, zoomed);
+      layoutRect(108, 15, 12, 35, zoomed);
+     }
+  
+    else{
+      layoutRect(0, 15, 12, 50, zoomed);
+      layoutRect(36, 20, 12, 30, zoomed);
+      layoutRect(72, 30, 12, 20, zoomed);
+      layoutRect(18, 68, 40, 12, zoomed);
+      layoutRect(62, 68, 40, 12, zoomed);
+      layoutRect(108, 30, 12, 35, zoomed);
+    }
+   
+    
+  }
+  
   boolean contains(float mx, float my) {
     return mx >= x && mx <= x + storeWidth && my >= y && my <= y + storeHeight;
   }
@@ -251,10 +252,11 @@ void drawStoreLayout(boolean zoomed){
 
   //Zoomed-in view store has everything multiplied by a factor of 2.5 (468.75 x 250 pixels), and stretches from (15.625, 50) to (484.375, 300)
   void drawInterior() {
+    /*
     if (!isMainStore) {
       return;
     }
-    
+    */
     background(243, 233, 220);
 
     
@@ -263,14 +265,23 @@ void drawStoreLayout(boolean zoomed){
     strokeWeight(5);
     //Left wall
     line(zoomInX(this.x), zoomInY(this.y), zoomInX(this.x), zoomInY(this.y+storeHeight));;
-    //Top wall
-    line(zoomInX(this.x), zoomInY(this.y), zoomInX(this.x+storeWidth), zoomInY(this.y));
     //Right wall
     line(zoomInX(this.x+storeWidth), zoomInY(this.y), zoomInX(this.x+storeWidth), zoomInY(this.y+storeHeight));
-    //Bottom walls
-    line(zoomInX(this.x), zoomInY(this.y+storeHeight), zoomInX(this.x+45),zoomInY(this.y+storeHeight));
-    line(zoomInX(this.x+storeWidth-45), zoomInY(this.y+storeHeight), zoomInX(this.x+storeWidth),zoomInY(this.y+storeHeight));
     
+    if (this.slot < 4) {
+      //Top wall
+      line(zoomInX(this.x), zoomInY(this.y), zoomInX(this.x+storeWidth), zoomInY(this.y));
+      //Bottom walls
+      line(zoomInX(this.x), zoomInY(this.y+storeHeight), zoomInX(this.x+45),zoomInY(this.y+storeHeight));
+      line(zoomInX(this.x+storeWidth-45), zoomInY(this.y+storeHeight), zoomInX(this.x+storeWidth),zoomInY(this.y+storeHeight));
+    }
+    else {
+      //Bottom Wall
+      line(zoomInX(this.x),zoomInY(this.y+storeHeight), zoomInX(this.x+storeWidth),zoomInY(this.y+storeHeight));
+      //Top walls
+      line(zoomInX(this.x), zoomInY(this.y), zoomInX(this.x+45),zoomInY(this.y));
+      line(zoomInX(this.x+storeWidth-45), zoomInY(this.y), zoomInX(this.x+storeWidth),zoomInY(this.y));
+    }
     
     
     //Patches if selected

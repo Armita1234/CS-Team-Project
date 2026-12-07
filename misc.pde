@@ -1,13 +1,22 @@
 float zoomInX(float input) { //Converts x-values from zoomed out to zoomed in views
-  
-  return 4*(input-375)+20;
+  if (openStore == null) {
+    println("Tried to perform zoomInX without an openStore");
+    return 0;
+  }
+  else
+    return 4*(input-openStore.x)+20;
   
 }
 
 
 float zoomInY(float input) { //Same thing for y-values
+  if (openStore == null) {
+    println("Tried to perform zoomInY without an openStore");
+    return 0;
+  }
   
-  return 4*input+10;
+  else
+    return 4*(input-openStore.y)+10;
   
 }
 

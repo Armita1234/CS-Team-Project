@@ -28,6 +28,7 @@ class Customer {
   Store currentStore;
   ArrayList<Product> cart;
   ArrayList<Product> purchased;
+  ArrayList<Store> bought;
   float remainingBudget;
   
   
@@ -62,6 +63,7 @@ class Customer {
     
     this.cart = new ArrayList<Product>();
     this.purchased = new ArrayList<Product>();
+    this.bought = new ArrayList<Store>();
     this.remainingBudget = (this.income / 100) * (1 - (this.responsibility/200));
     
     
@@ -135,7 +137,8 @@ class Customer {
     int score = 0;
     float randomness = random(0,100);
     
-    if (p.sellPrice > actualBudget) score -= 999999;   //Don't buy if too expensive
+    if (p.sellPrice > actualBudget) 
+      score -= 999999;   //Don't buy if too expensive
     
     for (int i = 0; i < 7; i++) //Interest resonation
       score += p.niches[i]*this.interests[i];
@@ -146,7 +149,6 @@ class Customer {
   
   
   void purchase(Product p) {
-    //this.cart.remove(p);
     this.purchased.add(p);
     this.remainingBudget -= p.sellPrice;
     
@@ -412,9 +414,9 @@ class Customer {
   
   //Drawing the shopping bags
   void drawBagsSmall() {
-    float increment = TAU/this.purchased.size();
+    float increment = TAU/this.bought.size();
     
-    for (int i = 0; i< this.purchased.size(); i++) {
+    for (int i = 0; i< this.bought.size(); i++) {
       
       float theta = increment*i;
       
@@ -424,7 +426,7 @@ class Customer {
       circle(this.x+4.625*cos(theta), this.y+4.625*sin(theta), 3.25);
       
       strokeWeight(0.25);
-      fill(this.purchased.get(i).brand.branding);
+      fill(this.bought.get(i).branding);
       beginShape();
       vertex(this.x+4*cos(theta)+1.5*cos(theta+PI/2), this.y+4*sin(theta)+1.5*sin(theta+PI/2));
       vertex(this.x+4*cos(theta)-1.5*cos(theta+PI/2), this.y+4*sin(theta)-1.5*sin(theta+PI/2));
@@ -437,9 +439,9 @@ class Customer {
   
   
   void drawBagsBig() {
-    float increment = TAU/this.purchased.size();
+    float increment = TAU/this.bought.size();
     
-    for (int i = 0; i< this.purchased.size(); i++) {
+    for (int i = 0; i< this.bought.size(); i++) {
       
       float theta = increment*i;
       
@@ -449,7 +451,7 @@ class Customer {
       circle(zoomInX(this.x)+4*4.625*cos(theta), zoomInY(this.y)+4*4.625*sin(theta), 4*3.25);
       
       strokeWeight(1);
-      fill(this.purchased.get(i).brand.branding);
+      fill(this.bought.get(i).branding);
       beginShape();
       vertex(zoomInX(this.x)+4*4*cos(theta)+4*1.5*cos(theta+PI/2), zoomInY(this.y)+4*4*sin(theta)+4*1.5*sin(theta+PI/2));
       vertex(zoomInX(this.x)+4*4*cos(theta)-4*1.5*cos(theta+PI/2), zoomInY(this.y)+4*4*sin(theta)-4*1.5*sin(theta+PI/2));
@@ -583,7 +585,7 @@ class Customer {
           this.purchase(p); 
           println("just made a purchase. I've made", this.purchased.size(), "purchases so far.");
         }
-        
+        this.bought.add(this.currentStore);
         this.cart = new ArrayList<Product>();  //Wipe cart
       }
       

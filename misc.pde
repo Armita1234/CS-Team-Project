@@ -12,21 +12,6 @@ float zoomInY(float input) { //Same thing for y-values
 }
 
 
-void createStores() {
-  
-  for (int i = 0; i < 8; i++) {
-    int col = i % 4;
-    int row = i / 4;
-
-    float storeX = col * 187.5;
-    float storeY = row * 350;
-
-    
-    
-    allStores[i] = new Store( "Store " + (i + 1), storeX, storeY, i, i == 2, 1, 2, 3, 4, 5, 6, 7);
-  }
-  
-}
 
 
 color switchColor(color c) {

@@ -171,7 +171,8 @@ class Store {
       layoutRect(108, 30, 12, 35, zoomed);
     }
    
-    
+    textSize(15);
+    text("Your Store", 465, 93);
   }
   
   boolean contains(float mx, float my) {
@@ -190,6 +191,7 @@ class Store {
 
       niches[nicheIndex] = ranking;    
     }
+
   }
 
   void addProduct(String productName, float purchaseCost, float salePrice, int quantity, int[] nicheValues) {
@@ -296,7 +298,7 @@ class Store {
     
     
     drawProfitPanel();
-      
+    
   }
     
 

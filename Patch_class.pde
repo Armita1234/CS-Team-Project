@@ -34,7 +34,7 @@ class Patch {
   }
   
   boolean contains(float eks, float why) {
-    return (this.x-1 <= eks && this.x+this.w+1 >= eks && this.y-1 <= why && this.y+this.h+1 >= why);
+    return (this.x-1.1 <= eks && this.x+this.w+1.1 >= eks && this.y-1.1 <= why && this.y+this.h+1.1 >= why);
   }
   
   

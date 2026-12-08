@@ -34,10 +34,14 @@ void setup() {
   createGUI();
   
   //Open product menu if we start in expanded
-  if (createProductOpen)
+  if (createProductOpen) {
     showProductMenu();
-  else
+    hideGUIMenu();
+  }
+  else {
     hideProductMenu();
+    showGUIMenu();
+  }
 
   for (int i = 0; i < 8; i++) {
     int col = i % 4;
@@ -213,12 +217,14 @@ void keyPressed() {
         if (s.contains(mouseX,mouseY)) {
           storeOpen = true;
           openStore = s;
+          hideGUIMenu();
         }
       }
       
       if (allStores[2].contains(mouseX, mouseY)) {
         mainStoreOpen = true;
         createProductOpen = false;
+        hideGUIMenu();
         hideProductMenu();
       }
     } 
@@ -226,6 +232,8 @@ void keyPressed() {
     else {
       storeOpen = false;
       mainStoreOpen = false;
+      hideProductMenu();
+      showGUIMenu();
       openStore = null;
     }
   }
@@ -234,10 +242,14 @@ void keyPressed() {
       createProductOpen = true;
       mainStoreOpen = false;
       showProductMenu();
+      hideGUIMenu();
+      
     }
     else {
       createProductOpen = false;
       hideProductMenu();
+      mainStoreOpen = false;
+      showGUIMenu();
     }
   }
 }

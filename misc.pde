@@ -109,3 +109,31 @@ void hideProductMenu() {
   nicheLabel.setVisible(false);
   
 }
+
+void showGUIMenu() {
+  popularityLabel.setVisible(true);
+  popularitySlider.setVisible(true);
+  biasLabel.setVisible(true);
+  firstBias.setVisible(true);
+  secondBias.setVisible(true);
+  thirdBias.setVisible(true);
+  ageLabel.setVisible(true);
+  avgAgeLabel.setVisible(true);
+  avgAgeSlider.setVisible(true);
+  sdLabel.setVisible(true);
+  sdSlider.setVisible(true);
+}
+
+void hideGUIMenu() {
+  popularityLabel.setVisible(false);
+  popularitySlider.setVisible(false);
+  biasLabel.setVisible(false);
+  firstBias.setVisible(false);
+  secondBias.setVisible(false);
+  thirdBias.setVisible(false);
+  ageLabel.setVisible(false);
+  avgAgeLabel.setVisible(false);
+  avgAgeSlider.setVisible(false);
+  sdLabel.setVisible(false);
+  sdSlider.setVisible(false);
+}

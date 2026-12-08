@@ -94,10 +94,6 @@ public void complete_click(GButton source, GEvent event) { //_CODE_:complete:402
     
 } //_CODE_:complete:402119:
 
-public void panel1_Click1(GPanel source, GEvent event) { //_CODE_:panel1:712947:
-  println("panel1 - GPanel >> GEvent." + event + " @ " + millis());
-} //_CODE_:panel1:712947:
-
 public void popularitySlider_change(GCustomSlider source, GEvent event) { //_CODE_:popularitySlider:883378:
   
   println("custom_slider1 - GCustomSlider >> GEvent." + event + " @ " + millis());
@@ -254,10 +250,6 @@ public void createGUI(){
   healthLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   healthLabel.setText("Health");
   healthLabel.setOpaque(false);
-  panel1 = new GPanel(this, 650, 0, 100, 450, "Tab bar text");
-  panel1.setText("Tab bar text");
-  panel1.setOpaque(true);
-  panel1.addEventHandler(this, "panel1_Click1");
   popularitySlider = new GCustomSlider(this, 775, 25, 250, 50, "grey_blue");
   popularitySlider.setShowLimits(true);
   popularitySlider.setLimits(1.0, 0.0, 5.0);
@@ -336,7 +328,6 @@ GLabel fashionLabel;
 GLabel homeLabel; 
 GLabel artsLabel; 
 GLabel healthLabel; 
-GPanel panel1; 
 GCustomSlider popularitySlider; 
 GLabel popularityLabel; 
 GLabel biasLabel; 

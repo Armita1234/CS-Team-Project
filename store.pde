@@ -63,6 +63,7 @@ class Store {
     if (!isMainStore) {
       for (int i = 0; i < niches.length; i++) {
         niches[i] = int(random(0, 11));
+
       }
       
     }
@@ -171,8 +172,6 @@ class Store {
       layoutRect(108, 30, 12, 35, zoomed);
     }
    
-    textSize(15);
-    text("Your Store", 465, 93);
   }
   
   boolean contains(float mx, float my) {

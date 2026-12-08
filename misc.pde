@@ -82,6 +82,9 @@ void showProductMenu() {
   healthLabel.setVisible(true);
   nicheLabel.setVisible(true);
   
+  storePickLabel.setVisible(true);
+  storeDropList.setVisible(true);
+  
 }
 
 void hideProductMenu() {
@@ -107,6 +110,9 @@ void hideProductMenu() {
   artsLabel.setVisible(false);
   healthLabel.setVisible(false);
   nicheLabel.setVisible(false);
+  
+  storePickLabel.setVisible(false);
+  storeDropList.setVisible(false);
   
 }
 

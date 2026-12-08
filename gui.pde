@@ -59,13 +59,29 @@ public void healthSlider_change(GCustomSlider source, GEvent event) { //_CODE_:h
 } //_CODE_:healthSlider:408715:
 
 public void complete_click(GButton source, GEvent event) { //_CODE_:complete:402119:
+  String pName = nameField.getText().trim();
+  String costText = costField.getText().trim();
+  String priceText = priceField.getText().trim();
+  String stockText = stockField.getText().trim();
+  
+  //Checks to see if any of the fields weren't filled
+  if (pName.length() == 0 || costText.length() == 0 || priceText.length() == 0 || stockText.length() == 0) {  
+    return;
+  }
+  
+  //Gives the actual values to the text box values if check was passed
+  float pCost = float(costText);
+  float pPrice = float(priceText);
+  int pStock = int(stockText);
+  
+  //Makes sure values are greater than 0, and are actually numbers
+  if (pCost < 0 || pPrice < 0 || pStock < 0 || Float.isNaN(pCost) || Float.isNaN(pPrice)) {
+    return;
+  }
+  
   mainStoreOpen = true;
   createProductOpen = false; 
   hideProductMenu(); //Closes the window & GUI after creating a product
-  String pName = nameField.getText();
-  float pCost = float(costField.getText());
-  float pPrice = float(priceField.getText());
-  int pStock = int(stockField.getText());
   int[] sliderValues = {
       techSlider.getValueI(),
       entertainmentSlider.getValueI(),
@@ -76,7 +92,12 @@ public void complete_click(GButton source, GEvent event) { //_CODE_:complete:402
       healthSlider.getValueI()
     };
     
-    allStores[2].addProduct(pName, pCost, pPrice, pStock, sliderValues);    
+    int storeList = storeDropList.getSelectedIndex();
+    if (storeList < 0 || storeList >= allStores.length) { //Defaults to our store if a prompt isnt selected
+      storeList = 2;
+    }
+    
+    allStores[storeList].addProduct(pName, pCost, pPrice, pStock, sliderValues);    
     //Resets the text boxes
     nameField.setText("");
     costField.setText("");
@@ -91,6 +112,13 @@ public void complete_click(GButton source, GEvent event) { //_CODE_:complete:402
     homeSlider.setValue(5);
     artsSlider.setValue(5);
     healthSlider.setValue(5);
+    
+    //Resets to default window
+    productButton.setText("Create a Product");
+    createProductOpen = false;
+    mainStoreOpen = false;
+    storeOpen = false;
+    openStore = null;
     
 } //_CODE_:complete:402119:
 
@@ -142,6 +170,10 @@ public void productButton_clicked(GButton source, GEvent event) { //_CODE_:produ
     
 } //_CODE_:productButton:618055:
 
+public void storeDropList_clicked(GDropList source, GEvent event) { //_CODE_:storeDropList:486237:
+  println("dropList1 - GDropList >> GEvent." + event + " @ " + millis());
+} //_CODE_:storeDropList:486237:
+
 
 
 // Create all the GUI controls. 
@@ -152,7 +184,7 @@ public void createGUI(){
   G4P.setMouseOverEnabled(false);
   surface.setTitle("Sketch Window");
   nameField = new GTextField(this, 50, 30, 200, 30, G4P.SCROLLBARS_NONE);
-  nameField.setPromptText("Change Prooduct Name Here...");
+  nameField.setPromptText("Change Product Name Here...");
   nameField.setOpaque(true);
   nameField.addEventHandler(this, "nextField_change");
   stockField = new GTextField(this, 300, 30, 200, 30, G4P.SCROLLBARS_NONE);
@@ -327,10 +359,17 @@ public void createGUI(){
   sdSlider.setNumberFormat(G4P.INTEGER, 0);
   sdSlider.setOpaque(false);
   sdSlider.addEventHandler(this, "sdSlider_change");
-  productButton = new GButton(this, 825, 415, 200, 30);
+  productButton = new GButton(this, 885, 415, 150, 30);
   productButton.setText("Create a Product");
   productButton.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   productButton.addEventHandler(this, "productButton_clicked");
+  storePickLabel = new GLabel(this, 525, 30, 200, 20);
+  storePickLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  storePickLabel.setText("Pick a Store...");
+  storePickLabel.setOpaque(false);
+  storeDropList = new GDropList(this, 525, 55, 200, 180, 8, 10);
+  storeDropList.setItems(loadStrings("list_486237"), 2);
+  storeDropList.addEventHandler(this, "storeDropList_clicked");
 }
 
 // Variable declarations 
@@ -367,3 +406,5 @@ GLabel avgAgeLabel;
 GLabel sdLabel; 
 GCustomSlider sdSlider; 
 GButton productButton; 
+GLabel storePickLabel; 
+GDropList storeDropList; 

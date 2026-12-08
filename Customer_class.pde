@@ -11,7 +11,7 @@ class Customer {
   String name;
   int age;
   float income;
-  int[] interests;
+  float[] interests;
   float responsibility;             // 0-100, abstains from this percentage of potential purchases
   float timeLeft;
   
@@ -38,7 +38,7 @@ class Customer {
   // CONSTRUCTOR
   //
   //-------------------------------------------------------------------------------------------------------------------
-  Customer(String n, int a, float inc, float r, float eks, float why, int i1, int i2, int i3, int i4, int i5, int i6, int i7) {
+  Customer(String n, int a, float inc, float r, float eks, float why, float[] interests) {
     this.name = n;
     this.age = a;
     this.income = inc;
@@ -52,14 +52,7 @@ class Customer {
     
     this.timeLeft = round(random(6000,7200)); //Number of frames they have, corresponds to 100-120 seconds
     
-    this.interests = new int[7];
-    this.interests[0] = i1;
-    this.interests[1] = i2;
-    this.interests[2] = i3;
-    this.interests[3] = i4;
-    this.interests[4] = i5;
-    this.interests[5] = i6;
-    this.interests[6] = i7;
+    this.interests = interests;
     
     this.cart = new ArrayList<Product>();
     this.purchased = new ArrayList<Product>();

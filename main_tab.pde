@@ -22,8 +22,8 @@ boolean drawPatches = false;
 boolean showLayouts = true;
 
 
-float avgAge = 28;
-float sdAge = 5;
+float avgAge = 22;
+float sdAge = 12;
 float avgInc = 46300; 
 float sdInc = 10000;
 float avgRes = 50;
@@ -65,8 +65,14 @@ void setup() {
 void draw() {
 
   //Customer stuff
-  if (allCustomers.size() < 20)
-    allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), randomGaussian()*sdInc+avgInc, randomGaussian()*sdRes+avgRes, round(random(0,1))*750, random(150,300), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10)), round(random(1,10))));
+  if (allCustomers.size() < round(20*popularitySlider.getValueF())) {
+    float[] modifiedInterests = new float[7];
+    for(int i = 0; i < 7; i++) {
+      float baseInterest = round(random(1,10));
+      modifiedInterests[i] = getInterestBias(i, baseInterest);
+    }
+    allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), randomGaussian()*sdInc+avgInc, randomGaussian()*sdRes+avgRes, round(random(0,1))*750, random(150,300), modifiedInterests));
+  }
     
   for (int i = allCustomers.size()-1; i >= 0; i--) { //There was a concurrentModificationException when I tried looping through it normally. Gemini told me it was because allCustomers can be modified inside the loop, so we should loop backwards
     Customer c = allCustomers.get(i);
@@ -133,12 +139,11 @@ void draw() {
     strokeWeight(2);
     rect(750,0,1050,450);
     fill(0);
-    text("gui will be going here!!", 900,50);
     fill(0);
     textAlign(CENTER);
     textSize(25);
     text("CONSUMR - SHOPPING MALL", 340, 55);
-    drawBellCurve(770, 260, 260, 130, avgAge, sdAge);
+    drawBellCurve(770, 280, 260, 130, avgAge, sdAge);
 
     for (int i = 0; i < allStores.length; i++) {
       allStores[i].drawStores();
@@ -179,7 +184,27 @@ void drawBellCurve(float topx, float topy, float graphWidth, float graphHeight, 
   stroke(255,0,0,125); //Fourth value makes it semi-transparent so you can still see the graph
   line(topx, topy + graphHeight, topx + graphWidth, topy + graphHeight); //Baseline
  
-}  //End of draw
+} 
+
+float getInterestBias(int currentNiche, float baseInterest) { //Used to calculate a customer's interest in a specific niche through (bI*(1.5^n)
+  int n = 0;
+  
+  if (firstBias != null && firstBias.getSelectedIndex() == currentNiche) {
+    n++;
+  }
+  
+  if (secondBias != null && secondBias.getSelectedIndex() == currentNiche) {
+    n++;
+  }  
+  
+  if (thirdBias != null && thirdBias.getSelectedIndex() == currentNiche) {
+    n++;
+  }
+  
+  return baseInterest*pow(1.5,n);
+}
+  
+  
 
 void keyPressed() {
   if (key == ',') {

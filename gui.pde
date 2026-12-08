@@ -83,6 +83,15 @@ public void complete_click(GButton source, GEvent event) { //_CODE_:complete:402
     priceField.setText("");
     stockField.setText("");
     
+    //Resets the Niche Sliders
+    techSlider.setValue(5);
+    entertainmentSlider.setValue(5);
+    sportsSlider.setValue(5);
+    fashionSlider.setValue(5);
+    homeSlider.setValue(5);
+    artsSlider.setValue(5);
+    healthSlider.setValue(5);
+    
 } //_CODE_:complete:402119:
 
 public void panel1_Click1(GPanel source, GEvent event) { //_CODE_:panel1:712947:
@@ -90,8 +99,29 @@ public void panel1_Click1(GPanel source, GEvent event) { //_CODE_:panel1:712947:
 } //_CODE_:panel1:712947:
 
 public void popularitySlider_change(GCustomSlider source, GEvent event) { //_CODE_:popularitySlider:883378:
+  
   println("custom_slider1 - GCustomSlider >> GEvent." + event + " @ " + millis());
 } //_CODE_:popularitySlider:883378:
+
+public void firstBias_click(GDropList source, GEvent event) { //_CODE_:firstBias:368013:
+  println("firstBias - GDropList >> GEvent." + event + " @ " + millis());
+} //_CODE_:firstBias:368013:
+
+public void secondBias_click(GDropList source, GEvent event) { //_CODE_:secondBias:396043:
+  println("secondBias - GDropList >> GEvent." + event + " @ " + millis());
+} //_CODE_:secondBias:396043:
+
+public void thirdBias_click(GDropList source, GEvent event) { //_CODE_:thirdBias:421750:
+  println("thirdBias - GDropList >> GEvent." + event + " @ " + millis());
+} //_CODE_:thirdBias:421750:
+
+public void avgAgeSlider_change(GCustomSlider source, GEvent event) { //_CODE_:avgAgeSlider:774819:
+  avgAge = avgAgeSlider.getValueF();
+} //_CODE_:avgAgeSlider:774819:
+
+public void sdSlider_change(GCustomSlider source, GEvent event) { //_CODE_:sdSlider:399712:
+  sdAge = max(0.5, sdSlider.getValueF()); //Prevents agees from being negative
+} //_CODE_:sdSlider:399712:
 
 
 
@@ -228,7 +258,7 @@ public void createGUI(){
   panel1.setText("Tab bar text");
   panel1.setOpaque(true);
   panel1.addEventHandler(this, "panel1_Click1");
-  popularitySlider = new GCustomSlider(this, 775, 30, 250, 50, "grey_blue");
+  popularitySlider = new GCustomSlider(this, 775, 25, 250, 50, "grey_blue");
   popularitySlider.setShowLimits(true);
   popularitySlider.setLimits(1.0, 0.0, 5.0);
   popularitySlider.setNbrTicks(52);
@@ -239,6 +269,49 @@ public void createGUI(){
   popularityLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   popularityLabel.setText("Mall Popularity");
   popularityLabel.setOpaque(false);
+  biasLabel = new GLabel(this, 775, 75, 250, 20);
+  biasLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  biasLabel.setText("Mall Bias");
+  biasLabel.setOpaque(false);
+  firstBias = new GDropList(this, 775, 95, 80, 160, 7, 10);
+  firstBias.setItems(loadStrings("list_368013"), 0);
+  firstBias.addEventHandler(this, "firstBias_click");
+  secondBias = new GDropList(this, 860, 95, 80, 160, 7, 10);
+  secondBias.setItems(loadStrings("list_396043"), 0);
+  secondBias.addEventHandler(this, "secondBias_click");
+  thirdBias = new GDropList(this, 945, 95, 80, 160, 7, 10);
+  thirdBias.setItems(loadStrings("list_421750"), 0);
+  thirdBias.addEventHandler(this, "thirdBias_click");
+  ageLabel = new GLabel(this, 775, 130, 250, 20);
+  ageLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  ageLabel.setText("Age Adjustments");
+  ageLabel.setOpaque(false);
+  avgAgeSlider = new GCustomSlider(this, 775, 160, 250, 50, "grey_blue");
+  avgAgeSlider.setShowValue(true);
+  avgAgeSlider.setShowLimits(true);
+  avgAgeSlider.setLimits(22, 10, 100);
+  avgAgeSlider.setNbrTicks(92);
+  avgAgeSlider.setNumberFormat(G4P.INTEGER, 0);
+  avgAgeSlider.setOpaque(false);
+  avgAgeSlider.addEventHandler(this, "avgAgeSlider_change");
+  avgAgeLabel = new GLabel(this, 775, 150, 250, 20);
+  avgAgeLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  avgAgeLabel.setText("Average Age");
+  avgAgeLabel.setOpaque(false);
+  sdLabel = new GLabel(this, 775, 200, 250, 20);
+  sdLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  sdLabel.setText("Age Deviation");
+  sdLabel.setOpaque(false);
+  sdSlider = new GCustomSlider(this, 775, 215, 250, 50, "grey_blue");
+  sdSlider.setShowValue(true);
+  sdSlider.setShowLimits(true);
+  sdSlider.setLimits(12, 1, 25);
+  sdSlider.setNbrTicks(14);
+  sdSlider.setStickToTicks(true);
+  sdSlider.setShowTicks(true);
+  sdSlider.setNumberFormat(G4P.INTEGER, 0);
+  sdSlider.setOpaque(false);
+  sdSlider.addEventHandler(this, "sdSlider_change");
 }
 
 // Variable declarations 
@@ -266,3 +339,12 @@ GLabel healthLabel;
 GPanel panel1; 
 GCustomSlider popularitySlider; 
 GLabel popularityLabel; 
+GLabel biasLabel; 
+GDropList firstBias; 
+GDropList secondBias; 
+GDropList thirdBias; 
+GLabel ageLabel; 
+GCustomSlider avgAgeSlider; 
+GLabel avgAgeLabel; 
+GLabel sdLabel; 
+GCustomSlider sdSlider; 

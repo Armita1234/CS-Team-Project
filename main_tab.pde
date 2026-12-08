@@ -210,8 +210,8 @@ float getInterestBias(int currentNiche, float baseInterest) { //Used to calculat
   
   
 
-void keyPressed() {
-  if (key == ',') {
+void mouseClicked() {
+  if (!createProductOpen) {
     if (!storeOpen) {
       for (Store s : allStores) {
         if (s.contains(mouseX,mouseY)) {
@@ -235,21 +235,6 @@ void keyPressed() {
       hideProductMenu();
       showGUIMenu();
       openStore = null;
-    }
-  }
-  if (key == ']') {
-    if (!createProductOpen) {
-      createProductOpen = true;
-      mainStoreOpen = false;
-      showProductMenu();
-      hideGUIMenu();
-      
-    }
-    else {
-      createProductOpen = false;
-      hideProductMenu();
-      mainStoreOpen = false;
-      showGUIMenu();
     }
   }
 }

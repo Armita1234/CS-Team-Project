@@ -119,6 +119,29 @@ public void sdSlider_change(GCustomSlider source, GEvent event) { //_CODE_:sdSli
   sdAge = max(0.5, sdSlider.getValueF()); //Prevents agees from being negative
 } //_CODE_:sdSlider:399712:
 
+public void productButton_clicked(GButton source, GEvent event) { //_CODE_:productButton:618055:
+  if (!createProductOpen) {
+    productButton.setText("Back");
+    createProductOpen = true;
+    mainStoreOpen = false;
+    storeOpen = false;
+    openStore = null;
+    showProductMenu();
+    hideGUIMenu();
+  }
+  
+  else {
+    productButton.setText("Create a Product");
+    createProductOpen = false;
+    mainStoreOpen = false;
+    storeOpen = false;
+    openStore = null;
+    hideProductMenu();
+    showGUIMenu();
+  }
+    
+} //_CODE_:productButton:618055:
+
 
 
 // Create all the GUI controls. 
@@ -304,6 +327,10 @@ public void createGUI(){
   sdSlider.setNumberFormat(G4P.INTEGER, 0);
   sdSlider.setOpaque(false);
   sdSlider.addEventHandler(this, "sdSlider_change");
+  productButton = new GButton(this, 825, 415, 200, 30);
+  productButton.setText("Create a Product");
+  productButton.setLocalColorScheme(GCScheme.GREEN_SCHEME);
+  productButton.addEventHandler(this, "productButton_clicked");
 }
 
 // Variable declarations 
@@ -339,3 +366,4 @@ GCustomSlider avgAgeSlider;
 GLabel avgAgeLabel; 
 GLabel sdLabel; 
 GCustomSlider sdSlider; 
+GButton productButton; 

@@ -145,6 +145,7 @@ class Customer {
     this.purchased.add(p);
     this.remainingBudget -= p.sellPrice;
     
+    
     p.brand.revenue += p.sellPrice;
     p.brand.costOfGoodsSold += p.purchaseCost;
     p.brand.netProfit += p.sellPrice-p.purchaseCost;

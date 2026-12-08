@@ -132,6 +132,9 @@ class Customer {
     
     if (p.sellPrice > actualBudget) 
       score -= 999999;   //Don't buy if too expensive
+      
+    if (p.initialStock < 1)
+      score -= 9999999;
     
     for (int i = 0; i < 7; i++) //Interest resonation
       score += p.niches[i]*this.interests[i];
@@ -145,6 +148,8 @@ class Customer {
     this.purchased.add(p);
     this.remainingBudget -= p.sellPrice;
     
+    if (p.initialStock > 0)
+      p.initialStock--;
     p.brand.revenue += p.sellPrice;
     p.brand.costOfGoodsSold += p.purchaseCost;
     p.brand.netProfit += p.sellPrice-p.purchaseCost;

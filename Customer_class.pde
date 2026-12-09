@@ -387,7 +387,7 @@ class Customer {
 
   
   
-  //2 different drawMe methods
+  //3 different drawMe methods
   
   void drawMeSmall() {
     fill(255,0,0);
@@ -395,6 +395,13 @@ class Customer {
     stroke(0);
     circle(this.x,this.y,6);
     this.drawBagsSmall();
+  }
+  
+  void drawMeMedium() {
+    fill (255,0,0);
+    strokeWeight(2);
+    circle(wooshInX(this.x),wooshInY(this.y),15);
+    this.drawBagsMedium();
   }
   
   void drawMeBig() {
@@ -406,7 +413,7 @@ class Customer {
   }
   
   
-  //Drawing the shopping bags
+  //Drawing the shopping bags (3 mtehods once again)
   void drawBagsSmall() {
     float increment = TAU/this.bought.size();
     
@@ -430,6 +437,34 @@ class Customer {
       
     }
   }
+  
+  
+  
+  void drawBagsMedium() {
+    float increment = TAU/this.bought.size();
+    
+    for (int i = 0; i< this.bought.size(); i++) {
+      
+      float theta = increment*i;
+      
+      noFill();
+      stroke(0);
+      strokeWeight(1);
+      circle(wooshInX(this.x)+2.5*4.625*cos(theta), wooshInY(this.y)+2.5*4.625*sin(theta), 2.5*3.25);
+      
+      strokeWeight(1);
+      fill(this.bought.get(i).branding);
+      beginShape();
+      vertex(wooshInX(this.x)+2.5*4*cos(theta)+2.5*1.5*cos(theta+PI/2), wooshInY(this.y)+2.5*4*sin(theta)+2.5*1.5*sin(theta+PI/2));
+      vertex(wooshInX(this.x)+2.5*4*cos(theta)-2.5*1.5*cos(theta+PI/2), wooshInY(this.y)+2.5*4*sin(theta)-2.5*1.5*sin(theta+PI/2));
+      vertex(wooshInX(this.x)+2.5*6.5*cos(theta)-2.5*2*cos(theta+PI/2), wooshInY(this.y)+2.5*6.5*sin(theta)-2.5*2*sin(theta+PI/2));
+      vertex(wooshInX(this.x)+2.5*6.5*cos(theta)+2*2.5*cos(theta+PI/2), wooshInY(this.y)+2.5*6.5*sin(theta)+2.5*2*sin(theta+PI/2));
+      endShape(CLOSE);
+      
+    }
+    
+  }
+  
   
   
   void drawBagsBig() {

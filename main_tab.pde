@@ -64,6 +64,7 @@ void setup() {
   
   //println(allStores[0].patches[0].x);
   //println(allStores[0].scaleX);
+  println(storeDropList.getSelectedIndex());
 }
 
 void draw() {
@@ -116,7 +117,21 @@ void draw() {
     
     
   
-  if (storeOpen) {
+  if (createProductOpen) {  //createProductOpen means storeOpen has to be true
+    fill(255);
+    rect(0,0,width,height);
+    fill(0);
+    text("Create New Product:", 100,25);
+    
+    openStore.drawWithProducts();
+    
+    for (Customer c : allCustomers) {
+      if (openStore.contains(c.x,c.y))
+        c.drawMeMedium();
+    }
+  }
+  
+  else if (storeOpen) {
     if (mainStoreOpen)
       allStores[2].drawInterior();
     else
@@ -128,13 +143,6 @@ void draw() {
     }
     
   } //End of zoomed in view logic
-  
-  else if (createProductOpen) {
-    fill(255);
-    rect(0,0,width,height);
-    fill(0);
-    text("Create New Product:", 100,25);
-  }
   
   
   else {

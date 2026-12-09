@@ -253,11 +253,7 @@ class Store {
 
   //Zoomed-in view store has everything multiplied by a factor of 2.5 (468.75 x 250 pixels), and stretches from (15.625, 50) to (484.375, 300)
   void drawInterior() {
-    /*
-    if (!isMainStore) {
-      return;
-    }
-    */
+    
     background(243, 233, 220);
 
     
@@ -299,7 +295,76 @@ class Store {
     drawProfitPanel();
     
   }
+  
+  
+  void drawWithProducts() {
     
+    background(243, 233, 220);
+
+    
+    //Walls
+    stroke(0);
+    strokeWeight(3);
+    //Left wall
+    line(wooshInX(this.x), wooshInY(this.y), wooshInX(this.x), wooshInY(this.y+storeHeight));;
+    //Right wall
+    line(wooshInX(this.x+storeWidth), wooshInY(this.y), wooshInX(this.x+storeWidth), wooshInY(this.y+storeHeight));
+    
+    if (this.slot < 4) {
+      //Top wall
+      line(wooshInX(this.x), wooshInY(this.y), wooshInX(this.x+storeWidth), wooshInY(this.y));
+      //Bottom walls
+      line(wooshInX(this.x), wooshInY(this.y+storeHeight), wooshInX(this.x+45),wooshInY(this.y+storeHeight));
+      line(wooshInX(this.x+storeWidth-45), wooshInY(this.y+storeHeight), wooshInX(this.x+storeWidth),wooshInY(this.y+storeHeight));
+    }
+    else {
+      //Bottom Wall
+      line(wooshInX(this.x),wooshInY(this.y+storeHeight), wooshInX(this.x+storeWidth),wooshInY(this.y+storeHeight));
+      //Top walls
+      line(wooshInX(this.x), wooshInY(this.y), wooshInX(this.x+45),wooshInY(this.y));
+      line(wooshInX(this.x+storeWidth-45), wooshInY(this.y), wooshInX(this.x+storeWidth),wooshInY(this.y));
+    }
+    
+    
+    //Shelves & checkout
+    fill(this.branding);
+    //checkout
+    if(this.slot<4){
+     rect(wooshInX(this.x+91.5*scaleX), wooshInY(this.y+63*scaleY), 26*scaleX*2.5, 15*scaleY*2.5);
+    }
+     
+    else{
+     rect(wooshInX(this.x+91.5*scaleX), wooshInY(this.y+2*scaleY), 26*scaleX*2.5, 15*scaleY*2.5);
+    }
+     
+     //shelves
+  
+     strokeWeight(1);
+     fill(137, 87, 55);
+     if(this.slot<4){
+      rect(wooshInX(this.x+0*scaleX), wooshInY(this.y+15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);
+      rect(wooshInX(this.x+36*scaleX), wooshInY(this.y+30*scaleY), 12*scaleX*2.5, 30*scaleY*2.5);
+      rect(wooshInX(this.x+72*scaleX), wooshInY(this.y+30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5);
+      rect(wooshInX(this.x+18*scaleX), wooshInY(this.y+0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);
+      rect(wooshInX(this.x+62*scaleX), wooshInY(this.y+0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);
+      rect(wooshInX(this.x+108*scaleX), wooshInY(this.y+15*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);
+     }
+  
+    else{
+      rect(wooshInX(this.x+0*scaleX), wooshInY(this.y+15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);
+      rect(wooshInX(this.x+36*scaleX), wooshInY(this.y+20*scaleY), 12*scaleX*2.5, 30*scaleY*2.5);
+      rect(wooshInX(this.x+72*scaleX), wooshInY(this.y+30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5);
+      rect(wooshInX(this.x+18*scaleX), wooshInY(this.y+68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);
+      rect(wooshInX(this.x+62*scaleX), wooshInY(this.y+68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);
+      rect(wooshInX(this.x+108*scaleX), wooshInY(this.y+30*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);
+    }
+    
+    if (drawPatches) {
+      for (Patch p : this.patches)
+        p.drawMeMedium();
+    }
+    
+  } //End of drawWithProducts
 
   
   void drawProfitPanel() {

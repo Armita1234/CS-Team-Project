@@ -152,8 +152,10 @@ public void productButton_clicked(GButton source, GEvent event) { //_CODE_:produ
     productButton.setText("Back");
     createProductOpen = true;
     mainStoreOpen = false;
-    storeOpen = false;
-    openStore = null;
+    storeOpen = true;
+    openStore = allStores[storeDropList.getSelectedIndex()];
+    if (storeDropList.getSelectedIndex() == 2)
+      mainStoreOpen = true;
     showProductMenu();
     hideGUIMenu();
   }
@@ -171,7 +173,11 @@ public void productButton_clicked(GButton source, GEvent event) { //_CODE_:produ
 } //_CODE_:productButton:618055:
 
 public void storeDropList_clicked(GDropList source, GEvent event) { //_CODE_:storeDropList:486237:
-  println("dropList1 - GDropList >> GEvent." + event + " @ " + millis());
+  mainStoreOpen = false;
+  storeOpen = true;
+  openStore = allStores[storeDropList.getSelectedIndex()];
+  if (storeDropList.getSelectedIndex() == 2)
+    mainStoreOpen = true;
 } //_CODE_:storeDropList:486237:
 
 

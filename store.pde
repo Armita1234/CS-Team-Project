@@ -805,6 +805,7 @@ class Store {
   
   
   
+  
   void drawProductsBig() {
     stroke(150,75,0);
     strokeWeight(9);
@@ -988,20 +989,19 @@ class Store {
   } //End of drawProductsBig
   
   
-void layoutRect(float rx, float ry, float rw, float rh, boolean zoomed){
-  if (zoomed){
-   rect(zoomInX(this.x+rx*scaleX), zoomInY(this.y+ry*scaleY), rw*scaleX*4, rh*scaleY*4); 
- }
-   
-   else{
+  void layoutRect(float rx, float ry, float rw, float rh, boolean zoomed){
+    if (zoomed){
+     rect(zoomInX(this.x+rx*scaleX), zoomInY(this.y+ry*scaleY), rw*scaleX*4, rh*scaleY*4); 
+    }
+     
+    else{
       rect(this.x+rx*scaleX, this.y+ry*scaleY, rw*scaleX, rh*scaleY); 
-   
-     
-     
-   }
+    }
     
     
-  }
+  }  //End of layoutRect
   
   
-}
+  
+  
+} //End of class

@@ -12,7 +12,7 @@ boolean mainStoreOpen = false;
 boolean storeOpen = false;
 Store openStore;
 boolean createProductOpen = false;
-
+boolean guiPage2 = false;
 
 color[] allColours = {color(227, 66, 52), color(0, 47, 167), color(154, 185, 60), color(112, 41, 99), color(54, 156, 166), color(198, 134, 42), color(94, 83, 86), color(128, 214, 185)};
 
@@ -25,7 +25,6 @@ boolean showLayouts = true;
 float avgAge = 22;
 float sdAge = 12;
 float avgInc = 46300; 
-float sdInc = 10000;
 float avgRes = 50;
 float sdRes = 10;
 
@@ -36,11 +35,15 @@ void setup() {
   //Open product menu if we start in expanded
   if (createProductOpen) {
     showProductMenu();
-    hideGUIMenu();
+    hideGUIMenu1();
+    pageFlip.setVisible(false);
+    hideGUIMenu2();
   }
   else {
     hideProductMenu();
-    showGUIMenu();
+    showGUIMenu1();
+    pageFlip.setVisible(true);
+    hideGUIMenu2();
   }
 
   for (int i = 0; i < 8; i++) {
@@ -76,7 +79,7 @@ void draw() {
       float baseInterest = round(random(1,10));
       modifiedInterests[i] = getInterestBias(i, baseInterest);
     }
-    allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), randomGaussian()*sdInc+avgInc, randomGaussian()*sdRes+avgRes, round(random(0,1))*750, random(150,300), modifiedInterests));
+    allCustomers.add(new Customer("Customer " + str(allCustomers.size() + 1), round(randomGaussian()*sdAge + avgAge), getCustomerIncome()*random(0.8,1.2), randomGaussian()*sdRes+avgRes, round(random(0,1))*750, random(150,300), modifiedInterests));
   }
     
   for (int i = allCustomers.size()-1; i >= 0; i--) { //There was a concurrentModificationException when I tried looping through it normally. Gemini told me it was because allCustomers can be modified inside the loop, so we should loop backwards
@@ -155,7 +158,9 @@ void draw() {
     textAlign(CENTER);
     textSize(25);
     text("CONSUMR - SHOPPING MALL", 340, 55);
-    drawBellCurve(770, 280, 260, 130, avgAge, sdAge);
+    if (!guiPage2) {
+      drawBellCurve(770, 280, 260, 130, avgAge, sdAge); //ONLY drawn when on first page of GUI
+    }
 
     for (int i = 0; i < allStores.length; i++) {
       allStores[i].drawStores();
@@ -217,7 +222,26 @@ float getInterestBias(int currentNiche, float baseInterest) { //Used to calculat
   return baseInterest*pow(1.5,n);
 }
   
+float getCustomerIncome() { //Rolls a coin to see customer's income
+  float chosenIncome = avgInc;
+  if (incomeField != null) {
+    String incomeText = incomeField.getText().trim();
+    if (incomeText.length() > 0) { //Failsafe
+      float incomeValue = float(incomeText);
+      if (!Float.isNaN(incomeValue)) { //Makes sure value is a number
+        chosenIncome = incomeValue;
+      }
+    }
+  }
   
+  int coinflip = int(random(1,3));
+  if (coinflip == 1) {
+    return chosenIncome; //Winning the coinflip assigns a customer with typed income
+  }
+  else {
+    return random(45000,200000); //Losing the coinflip assigns customer with select income range
+  }
+}
 
 void mouseClicked() {
   if (!createProductOpen) {
@@ -226,14 +250,18 @@ void mouseClicked() {
         if (s.contains(mouseX,mouseY)) {
           storeOpen = true;
           openStore = s;
-          hideGUIMenu();
+          hideGUIMenu1();
+          pageFlip.setVisible(false);
+          hideGUIMenu2();
         }
       }
       
       if (allStores[2].contains(mouseX, mouseY)) {
         mainStoreOpen = true;
         createProductOpen = false;
-        hideGUIMenu();
+        hideGUIMenu1();
+        pageFlip.setVisible(false);
+        hideGUIMenu2();
         hideProductMenu();
       }
     } 
@@ -242,7 +270,9 @@ void mouseClicked() {
       storeOpen = false;
       mainStoreOpen = false;
       hideProductMenu();
-      showGUIMenu();
+      showGUIMenu1();
+      pageFlip.setVisible(true);
+      hideGUIMenu2();
       openStore = null;
     }
   }

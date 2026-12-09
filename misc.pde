@@ -141,7 +141,7 @@ void hideProductMenu() {
   
 }
 
-void showGUIMenu() {
+void showGUIMenu1() {
   popularityLabel.setVisible(true);
   popularitySlider.setVisible(true);
   biasLabel.setVisible(true);
@@ -155,7 +155,7 @@ void showGUIMenu() {
   sdSlider.setVisible(true);
 }
 
-void hideGUIMenu() {
+void hideGUIMenu1() {
   popularityLabel.setVisible(false);
   popularitySlider.setVisible(false);
   biasLabel.setVisible(false);
@@ -167,4 +167,18 @@ void hideGUIMenu() {
   avgAgeSlider.setVisible(false);
   sdLabel.setVisible(false);
   sdSlider.setVisible(false);
+}
+
+void showGUIMenu2() {
+  incomeLabel.setVisible(true);
+  incomeField.setVisible(true);
+  responsibilityLabel.setVisible(true);
+  responsibilitySlider.setVisible(true);
+}
+
+void hideGUIMenu2() {
+  incomeLabel.setVisible(false);
+  incomeField.setVisible(false);
+  responsibilityLabel.setVisible(false);
+  responsibilitySlider.setVisible(false);
 }

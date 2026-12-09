@@ -47,7 +47,7 @@ float wooshInY(float input) {
 }
 
 
-
+/*
 color switchColor(color c) {
   float r = red(c);
   float b = blue(c);
@@ -79,7 +79,7 @@ color switchColor(color c) {
   
   return color(r,g,b);
 }
-
+*/
 
 
 //GUI Commands

@@ -35,13 +35,6 @@ static class Product {
   }
   
   
-  
-  //void drawMe(float x, float y) {
-  //  fill(0);
-  //  textSize(10);
-  //  text(name, x, y);
-  //}
-  
   static int[] getNicheAverage(ArrayList<Product> products) {
     int[] nicheAverage = new int[7];
     

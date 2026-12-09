@@ -54,16 +54,7 @@ void setup() {
     float storeY = row * 350;
 
     allStores[i] = new Store( "Store " + (i + 1), storeX, storeY, i, i == 2, 1, 2, 3, 4, 5, 6, 7);
-  }
-  
-  
-  
-  //Make placeholder products for stores
-  int[] nary = {1, 2, 3, 4, 5, 6, 7};
-  for (Store s : allStores) {
-    s.addProduct("a", 10, 15, 999999, nary);
-    println(s.products.size());
-  }
+  }    
   
   //println(allStores[0].patches[0].x);
   //println(allStores[0].scaleX);

@@ -185,7 +185,7 @@ public void storeDropList_clicked(GDropList source, GEvent event) { //_CODE_:sto
 } //_CODE_:storeDropList:486237:
 
 public void incomeField_change(GTextField source, GEvent event) { //_CODE_:incomeField:848332:
-  println("incomeField - GTextField >> GEvent." + event + " @ " + millis());
+  avgInc = incomeField.getValueF();
 } //_CODE_:incomeField:848332:
 
 public void responsibilitySlider_change(GCustomSlider source, GEvent event) { //_CODE_:responsibilitySlider:871218:
@@ -207,6 +207,86 @@ public void pageFlip_clicked(GButton source, GEvent event) { //_CODE_:pageFlip:6
     pageFlip.setText("Page 1 of 2");
   }
 } //_CODE_:pageFlip:669288:
+
+public void techDemo_click(GButton source, GEvent event) { //_CODE_:techDemo:373225:
+  popularitySlider.setValue(4);
+  firstBias.setSelected(0);
+  secondBias.setSelected(0);
+  thirdBias.setSelected(0);
+  avgAgeSlider.setValue(30);
+  sdSlider.setValue(25);
+  incomeField.setText("90000");
+  responsibilitySlider.setValue(80);
+} //_CODE_:techDemo:373225:
+
+public void entertainmentDemo_click(GButton source, GEvent event) { //_CODE_:entertainmentDemo:570095:
+  popularitySlider.setValue(5);
+  firstBias.setSelected(1);
+  secondBias.setSelected(1);
+  thirdBias.setSelected(1);
+  avgAgeSlider.setValue(45);
+  sdSlider.setValue(20);
+  incomeField.setText("110000");
+  responsibilitySlider.setValue(60);} //_CODE_:entertainmentDemo:570095:
+
+public void sportsDemo_click(GButton source, GEvent event) { //_CODE_:sportsDemo:701026:
+  popularitySlider.setValue(4);
+  firstBias.setSelected(2);
+  secondBias.setSelected(2);
+  thirdBias.setSelected(2);
+  avgAgeSlider.setValue(25);
+  sdSlider.setValue(15);
+  incomeField.setText("80000");
+  responsibilitySlider.setValue(50);
+} //_CODE_:sportsDemo:701026:
+
+public void fashionDemo_click(GButton source, GEvent event) { //_CODE_:fashionDemo:893916:
+  popularitySlider.setValue(4);
+  firstBias.setSelected(3);
+  secondBias.setSelected(3);
+  thirdBias.setSelected(3);
+  avgAgeSlider.setValue(25);
+  sdSlider.setValue(13);
+  incomeField.setText("70000");
+  responsibilitySlider.setValue(40);
+} //_CODE_:fashionDemo:893916:
+
+public void homeDemo_click(GButton source, GEvent event) { //_CODE_:homeDemo:416130:
+  popularitySlider.setValue(1);
+  firstBias.setSelected(4);
+  secondBias.setSelected(4);
+  thirdBias.setSelected(4);
+  avgAgeSlider.setValue(50);
+  sdSlider.setValue(10);
+  incomeField.setText("120000");
+  responsibilitySlider.setValue(75);
+} //_CODE_:homeDemo:416130:
+
+public void artsDemo_click(GButton source, GEvent event) { //_CODE_:artsDemo:625787:
+  popularitySlider.setValue(2);
+  firstBias.setSelected(5);
+  secondBias.setSelected(5);
+  thirdBias.setSelected(5);
+  avgAgeSlider.setValue(40);
+  sdSlider.setValue(25);
+  incomeField.setText("60000");
+  responsibilitySlider.setValue(90);
+} //_CODE_:artsDemo:625787:
+
+public void healthDemo_click(GButton source, GEvent event) { //_CODE_:healthDemo:943425:
+  popularitySlider.setValue(0.5);
+  firstBias.setSelected(6);
+  secondBias.setSelected(6);
+  thirdBias.setSelected(6);
+  avgAgeSlider.setValue(60);
+  sdSlider.setValue(25);
+  incomeField.setText("100000");
+  responsibilitySlider.setValue(100);
+} //_CODE_:healthDemo:943425:
+
+public void resetButton_click(GButton source, GEvent event) { //_CODE_:resetButton:962535:
+  allCustomers.clear(); //Just removes all the customers
+} //_CODE_:resetButton:962535:
 
 
 
@@ -427,6 +507,42 @@ public void createGUI(){
   pageFlip.setText("Page 1 of 2");
   pageFlip.setLocalColorScheme(GCScheme.GOLD_SCHEME);
   pageFlip.addEventHandler(this, "pageFlip_clicked");
+  techDemo = new GButton(this, 775, 160, 120, 30);
+  techDemo.setText("Tech");
+  techDemo.setLocalColorScheme(GCScheme.CYAN_SCHEME);
+  techDemo.addEventHandler(this, "techDemo_click");
+  entertainmentDemo = new GButton(this, 905, 160, 120, 30);
+  entertainmentDemo.setText("Entertainment");
+  entertainmentDemo.setLocalColorScheme(GCScheme.CYAN_SCHEME);
+  entertainmentDemo.addEventHandler(this, "entertainmentDemo_click");
+  sportsDemo = new GButton(this, 775, 200, 120, 30);
+  sportsDemo.setText("Sports");
+  sportsDemo.setLocalColorScheme(GCScheme.CYAN_SCHEME);
+  sportsDemo.addEventHandler(this, "sportsDemo_click");
+  fashionDemo = new GButton(this, 905, 200, 120, 30);
+  fashionDemo.setText("Fashion");
+  fashionDemo.setLocalColorScheme(GCScheme.CYAN_SCHEME);
+  fashionDemo.addEventHandler(this, "fashionDemo_click");
+  homeDemo = new GButton(this, 775, 240, 120, 30);
+  homeDemo.setText("Home");
+  homeDemo.setLocalColorScheme(GCScheme.CYAN_SCHEME);
+  homeDemo.addEventHandler(this, "homeDemo_click");
+  artsDemo = new GButton(this, 905, 240, 120, 30);
+  artsDemo.setText("Arts");
+  artsDemo.setLocalColorScheme(GCScheme.CYAN_SCHEME);
+  artsDemo.addEventHandler(this, "artsDemo_click");
+  healthDemo = new GButton(this, 775, 280, 120, 30);
+  healthDemo.setText("Health");
+  healthDemo.setLocalColorScheme(GCScheme.CYAN_SCHEME);
+  healthDemo.addEventHandler(this, "healthDemo_click");
+  demoLabel = new GLabel(this, 775, 140, 250, 20);
+  demoLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  demoLabel.setText("Demos");
+  demoLabel.setOpaque(false);
+  resetButton = new GButton(this, 775, 350, 250, 30);
+  resetButton.setText("Remove Customers");
+  resetButton.setLocalColorScheme(GCScheme.RED_SCHEME);
+  resetButton.addEventHandler(this, "resetButton_click");
 }
 
 // Variable declarations 
@@ -470,3 +586,12 @@ GTextField incomeField;
 GLabel responsibilityLabel; 
 GCustomSlider responsibilitySlider; 
 GButton pageFlip; 
+GButton techDemo; 
+GButton entertainmentDemo; 
+GButton sportsDemo; 
+GButton fashionDemo; 
+GButton homeDemo; 
+GButton artsDemo; 
+GButton healthDemo; 
+GLabel demoLabel; 
+GButton resetButton; 

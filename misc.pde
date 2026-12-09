@@ -174,6 +174,15 @@ void showGUIMenu2() {
   incomeField.setVisible(true);
   responsibilityLabel.setVisible(true);
   responsibilitySlider.setVisible(true);
+  techDemo.setVisible(true);
+  entertainmentDemo.setVisible(true);
+  sportsDemo.setVisible(true);
+  fashionDemo.setVisible(true);
+  homeDemo.setVisible(true);
+  artsDemo.setVisible(true);
+  healthDemo.setVisible(true);
+  demoLabel.setVisible(true);
+  resetButton.setVisible(true);
 }
 
 void hideGUIMenu2() {
@@ -181,4 +190,13 @@ void hideGUIMenu2() {
   incomeField.setVisible(false);
   responsibilityLabel.setVisible(false);
   responsibilitySlider.setVisible(false);
+  techDemo.setVisible(false);
+  entertainmentDemo.setVisible(false);
+  sportsDemo.setVisible(false);
+  fashionDemo.setVisible(false);
+  homeDemo.setVisible(false);
+  artsDemo.setVisible(false);
+  healthDemo.setVisible(false);
+  demoLabel.setVisible(false);
+  resetButton.setVisible(false);
 }

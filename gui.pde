@@ -160,10 +160,13 @@ public void productButton_clicked(GButton source, GEvent event) { //_CODE_:produ
     hideGUIMenu1();
     pageFlip.setVisible(false);
     hideGUIMenu2();
+    guiPage2 = false;
+    pageFlip.setText("Page 1 of 2");
   }
   
   else {
     productButton.setText("Create a Product");
+    guiPage2 = false;
     createProductOpen = false;
     mainStoreOpen = false;
     storeOpen = false;
@@ -172,6 +175,7 @@ public void productButton_clicked(GButton source, GEvent event) { //_CODE_:produ
     showGUIMenu1();
     pageFlip.setVisible(true);
     hideGUIMenu2();
+    pageFlip.setText("Page 1 of 2");
   }
     
 } //_CODE_:productButton:618055:

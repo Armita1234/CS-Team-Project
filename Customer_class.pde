@@ -121,6 +121,15 @@ class Customer {
   
   
   boolean evaluateProduct(Product p) {   //Do we buy this product or not?
+    if (p == null || p.brand == null) { //Prevent considering items that don't exist
+      return false;
+    }
+    
+    int prodIndex = p.brand.products.indexOf(p);
+    if (prodIndex == -1) { //Avoid considering items that are out of stock
+      return false;
+    }
+    
     float actualBudget = this.remainingBudget;
     
     for (Product item : this.cart) {
@@ -142,9 +151,17 @@ class Customer {
   
   
   void purchase(Product p) {
+    int prodIndex = p.brand.products.indexOf(p);
+    if (prodIndex == -1 || p.brand.stock[prodIndex] <= 0 || p.currentStock <= 0) {
+      return; //No buying stockless items
+    }
+   
     this.purchased.add(p);
     this.remainingBudget -= p.sellPrice;
     
+    p.currentStock--;
+    p.brand.stock[prodIndex]--;
+    p.brand.quantitySold[prodIndex]++;
     
     p.brand.revenue += p.sellPrice;
     p.brand.costOfGoodsSold += p.purchaseCost;
@@ -603,18 +620,27 @@ class Customer {
       
       if (oldDest.z == 2) {
         println("inspecting product");
-        if (this.evaluateProduct(this.findProduct())) {
+        if (this.findProduct() != null && this.evaluateProduct(this.findProduct())) {
           this.cart.add(this.findProduct()); 
           println("added product to cart. cart size:", this.cart.size());
         }
       }
       
       if (oldDest.z == 3) {
+        int purchaseAmount = 0;
+        
         for (Product p : this.cart) {
+          int prePurchaseAmount = this.purchased.size(); //Checks to see if a product has actually been purchased or not
           this.purchase(p); 
-          println("just made a purchase. I've made", this.purchased.size(), "purchases so far.");
+          if (this.purchased.size() > prePurchaseAmount) {
+            purchaseAmount++;
+            println("just made a purchase. I've made", this.purchased.size(), "purchases so far.");
+          }
         }
-        this.bought.add(this.currentStore);
+        
+        if (purchaseAmount > 0) {
+          this.bought.add(this.currentStore);
+        }
         this.cart = new ArrayList<Product>();  //Wipe cart
       }
       

@@ -244,6 +244,8 @@ void mouseClicked() {
           hideGUIMenu1();
           pageFlip.setVisible(false);
           hideGUIMenu2();
+          guiPage2 = false;
+          pageFlip.setText("Page 1 of 2");
         }
       }
       
@@ -253,6 +255,8 @@ void mouseClicked() {
         hideGUIMenu1();
         pageFlip.setVisible(false);
         hideGUIMenu2();
+        guiPage2 = false;
+        pageFlip.setText("Page 1 of 2");
         hideProductMenu();
       }
     } 
@@ -264,6 +268,8 @@ void mouseClicked() {
       showGUIMenu1();
       pageFlip.setVisible(true);
       hideGUIMenu2();
+      guiPage2 = false;
+      pageFlip.setText("Page 1 of 2");
       openStore = null;
     }
   }

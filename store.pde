@@ -195,7 +195,7 @@ class Store {
 
   void addProduct(String productName, float purchaseCost, float salePrice, int quantity, int[] nicheValues) {
     print("Im being called");
-    if (numberOfProducts < 7) {
+    if (numberOfProducts < 6) {
       print("Item is made");
       productNames[numberOfProducts] = productName;
       purchaseCosts[numberOfProducts] = purchaseCost;

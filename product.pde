@@ -4,6 +4,7 @@ static class Product {
   float purchaseCost;
   float sellPrice;
   int initialStock; //Decided by user
+  int currentStock; //Used to actaully track product stock
   int[] niches; //0-6; covers 7 niches (Change if needed)
   Store brand;
   color shade;
@@ -14,6 +15,7 @@ static class Product {
     this.purchaseCost = purchaseCost;
     this.sellPrice = sellPrice;
     this.initialStock = initialStock;
+    this.currentStock = initialStock;
     this.brand = brand; //Finds which store product is being created in
     //this.shade = switchColor(this.brand.branding);
     

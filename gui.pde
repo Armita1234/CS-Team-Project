@@ -155,7 +155,9 @@ public void productButton_clicked(GButton source, GEvent event) { //_CODE_:produ
     storeOpen = false;
     openStore = null;
     showProductMenu();
-    hideGUIMenu();
+    hideGUIMenu1();
+    pageFlip.setVisible(false);
+    hideGUIMenu2();
   }
   
   else {
@@ -165,7 +167,9 @@ public void productButton_clicked(GButton source, GEvent event) { //_CODE_:produ
     storeOpen = false;
     openStore = null;
     hideProductMenu();
-    showGUIMenu();
+    showGUIMenu1();
+    pageFlip.setVisible(true);
+    hideGUIMenu2();
   }
     
 } //_CODE_:productButton:618055:
@@ -173,6 +177,30 @@ public void productButton_clicked(GButton source, GEvent event) { //_CODE_:produ
 public void storeDropList_clicked(GDropList source, GEvent event) { //_CODE_:storeDropList:486237:
   println("dropList1 - GDropList >> GEvent." + event + " @ " + millis());
 } //_CODE_:storeDropList:486237:
+
+public void incomeField_change(GTextField source, GEvent event) { //_CODE_:incomeField:848332:
+  println("incomeField - GTextField >> GEvent." + event + " @ " + millis());
+} //_CODE_:incomeField:848332:
+
+public void responsibilitySlider_change(GCustomSlider source, GEvent event) { //_CODE_:responsibilitySlider:871218:
+  avgRes = responsibilitySlider.getValueI();
+} //_CODE_:responsibilitySlider:871218:
+
+public void pageFlip_clicked(GButton source, GEvent event) { //_CODE_:pageFlip:669288:
+  if (!guiPage2) {
+    guiPage2 = true;
+    hideGUIMenu1();
+    showGUIMenu2();
+    pageFlip.setText("Page 2 of 2");
+  }
+  
+  else {
+    guiPage2 = false;
+    showGUIMenu1();
+    hideGUIMenu2();
+    pageFlip.setText("Page 1 of 2");
+  }
+} //_CODE_:pageFlip:669288:
 
 
 
@@ -370,6 +398,29 @@ public void createGUI(){
   storeDropList = new GDropList(this, 525, 55, 200, 180, 8, 10);
   storeDropList.setItems(loadStrings("list_486237"), 2);
   storeDropList.addEventHandler(this, "storeDropList_clicked");
+  incomeLabel = new GLabel(this, 775, 10, 250, 20);
+  incomeLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  incomeLabel.setText("Income Range");
+  incomeLabel.setOpaque(false);
+  incomeField = new GTextField(this, 775, 25, 250, 30, G4P.SCROLLBARS_NONE);
+  incomeField.setPromptText("Type Income Range Here... (i.e. 52000)");
+  incomeField.setOpaque(true);
+  incomeField.addEventHandler(this, "incomeField_change");
+  responsibilityLabel = new GLabel(this, 775, 75, 250, 20);
+  responsibilityLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  responsibilityLabel.setText("Customer Responsibility");
+  responsibilityLabel.setOpaque(false);
+  responsibilitySlider = new GCustomSlider(this, 775, 85, 250, 50, "grey_blue");
+  responsibilitySlider.setShowLimits(true);
+  responsibilitySlider.setLimits(50, 0, 100);
+  responsibilitySlider.setNbrTicks(101);
+  responsibilitySlider.setNumberFormat(G4P.INTEGER, 0);
+  responsibilitySlider.setOpaque(false);
+  responsibilitySlider.addEventHandler(this, "responsibilitySlider_change");
+  pageFlip = new GButton(this, 765, 415, 110, 30);
+  pageFlip.setText("Page 1 of 2");
+  pageFlip.setLocalColorScheme(GCScheme.GOLD_SCHEME);
+  pageFlip.addEventHandler(this, "pageFlip_clicked");
 }
 
 // Variable declarations 
@@ -408,3 +459,8 @@ GCustomSlider sdSlider;
 GButton productButton; 
 GLabel storePickLabel; 
 GDropList storeDropList; 
+GLabel incomeLabel; 
+GTextField incomeField; 
+GLabel responsibilityLabel; 
+GCustomSlider responsibilitySlider; 
+GButton pageFlip; 

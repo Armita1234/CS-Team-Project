@@ -236,7 +236,7 @@ float getCustomerIncome() { //Rolls a coin to see customer's income
 
 void mouseClicked() {
   if (!createProductOpen) {
-    if (!storeOpen) {
+    if (!storeOpen && !mainStoreOpen) {
       for (Store s : allStores) {
         if (s.contains(mouseX,mouseY)) {
           storeOpen = true;

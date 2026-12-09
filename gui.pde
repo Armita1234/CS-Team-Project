@@ -79,7 +79,6 @@ public void complete_click(GButton source, GEvent event) { //_CODE_:complete:402
     return;
   }
   
-  mainStoreOpen = true;
   createProductOpen = false; 
   hideProductMenu(); //Closes the window & GUI after creating a product
   int[] sliderValues = {
@@ -114,11 +113,14 @@ public void complete_click(GButton source, GEvent event) { //_CODE_:complete:402
     healthSlider.setValue(5);
     
     //Resets to default window
+    hideProductMenu();
     productButton.setText("Create a Product");
-    createProductOpen = false;
     mainStoreOpen = false;
     storeOpen = false;
     openStore = null;
+    showGUIMenu1();
+    pageFlip.setVisible(true);
+    createProductOpen = false;
     
 } //_CODE_:complete:402119:
 

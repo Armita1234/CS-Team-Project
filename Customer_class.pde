@@ -545,7 +545,7 @@ class Customer {
           //We've reached patch 12 of a store. Go to checkout counter if we have stuff in cart, or directly exit the store
           else if (this.currentStore.patches[12].contains(this.x,this.y)) {
             
-            println("Reached patch 12. Cart size:", this.cart.size() );
+            //println("Reached patch 12. Cart size:", this.cart.size() );
             
             float wye;
             if (this.cart.size() > 0) {   //Go to checkout
@@ -619,10 +619,10 @@ class Customer {
     if (this.freeze == 1) {  //Execute commands if we are about to "thaw"
       
       if (oldDest.z == 2) {
-        println("inspecting product");
+        //println("inspecting product");
         if (this.findProduct() != null && this.evaluateProduct(this.findProduct())) {
           this.cart.add(this.findProduct()); 
-          println("added product to cart. cart size:", this.cart.size());
+          //println("added product to cart. cart size:", this.cart.size());
         }
       }
       
@@ -634,7 +634,7 @@ class Customer {
           this.purchase(p); 
           if (this.purchased.size() > prePurchaseAmount) {
             purchaseAmount++;
-            println("just made a purchase. I've made", this.purchased.size(), "purchases so far.");
+            //println("just made a purchase. I've made", this.purchased.size(), "purchases so far.");
           }
         }
         

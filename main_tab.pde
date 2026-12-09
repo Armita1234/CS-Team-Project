@@ -62,7 +62,11 @@ void setup() {
 }
 
 void draw() {
-
+  if (storeOpen)
+    println(openStore.slot);
+  else
+    println("No store open");
+  
   //Customer stuff
   if (allCustomers.size() < round(20*popularitySlider.getValueF())) {
     float[] modifiedInterests = new float[7];
@@ -235,6 +239,11 @@ float getCustomerIncome() { //Rolls a coin to see customer's income
 }
 
 void mouseClicked() {
+  if (createProductOpen) {
+    storeOpen = true;
+    openStore = allStores[storeDropList.getSelectedIndex()];
+  }
+  
   if (!createProductOpen) {
     if (!storeOpen && !mainStoreOpen) {
       for (Store s : allStores) {

@@ -17,7 +17,7 @@ static class Product {
     this.initialStock = initialStock;
     this.currentStock = initialStock;
     this.brand = brand; //Finds which store product is being created in
-    //this.shade = switchColor(this.brand.branding);
+    this.shade = this.brand.switchColor(this.brand.branding);
     
     //Carrying over niches from gui to product
     this.niches = new int[nicheValues.length];
@@ -52,5 +52,8 @@ static class Product {
     
     return nicheAverage;
   }
+  
+  
+  
                
 }

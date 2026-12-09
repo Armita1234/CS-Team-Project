@@ -106,8 +106,46 @@ class Store {
     }
     
 
-  }
-
+  } //End of constructor
+  
+  
+  //*****************************************************************************************************************************
+  // METHODS
+  //*****************************************************************************************************************************
+  
+  
+  color switchColor(color c) {
+    float r = red(c);
+    float b = blue(c);
+    float g = green(c);
+    
+    float[] rgbDiff = {0, 0, 0};
+    int ind = 0;
+    
+    for (int i = 0; i < 70; i++) {
+      ind = int(round(random(-0.4, 2.4)));
+      rgbDiff[ind]++;
+    }
+    
+    
+    int addOrSub = 0;
+    while (addOrSub == 0)
+      addOrSub = round(random(-1,1));
+    r += addOrSub*rgbDiff[0];
+    
+    addOrSub = 0;
+    while (addOrSub == 0)
+      addOrSub = round(random(-1,1));
+    g += addOrSub*rgbDiff[0];
+    
+    addOrSub = 0;
+    while (addOrSub == 0)
+      addOrSub = round(random(-1,1));
+    b += addOrSub*rgbDiff[0];
+    
+    return color(r,g,b);
+  }  //End of stiwchCOlor
+  
   void drawStores() {
     
     stroke(0);
@@ -126,6 +164,7 @@ class Store {
     //Draw layout if we want to
     if (showLayouts) {
       drawStoreLayout(false);     
+      drawProductsSmall();
     } // end of if showing layouts
     
     
@@ -255,7 +294,13 @@ class Store {
   void drawInterior() {
     
     background(243, 233, 220);
-
+    
+    //Shelves & checkout (non negotiable)
+    drawStoreLayout(true);
+    
+    
+    drawProfitPanel();
+    this.drawProductsBig();
     
     //Walls
     stroke(0);
@@ -287,14 +332,7 @@ class Store {
        p.drawMeBig();
     }
     
-    
-    //Shelves & checkout (non negotiable)
-    drawStoreLayout(true);
-    
-    
-    drawProfitPanel();
-    
-  }
+  }  //End of drawInterior
   
   
   void drawWithProducts() {
@@ -364,6 +402,7 @@ class Store {
         p.drawMeMedium();
     }
     
+    this.drawProductsMedium();
   } //End of drawWithProducts
 
   
@@ -404,20 +443,565 @@ class Store {
     }
   }
   
-void layoutRect(float rx, float ry, float rw, float rh, boolean zoomed){
-  if (zoomed){
-   rect(zoomInX(this.x+rx*scaleX), zoomInY(this.y+ry*scaleY), rw*scaleX*4, rh*scaleY*4); 
- }
-   
-   else{
+  
+  
+  void drawProductsSmall() {
+    stroke(150,75,0);
+    strokeWeight(3);
+    if (this.products.size() == 1) {
+      fill(this.products.get(0).shade);
+      if(this.slot<4){
+        layoutRect(0, 15, 12, 50, false);
+        layoutRect(36, 30, 12, 30, false);
+        layoutRect(72, 30, 12, 20, false);
+        layoutRect(18, 0, 40, 12, false);
+        layoutRect(62, 0, 40, 12, false);
+        layoutRect(108, 15, 12, 35, false);
+       }
+  
+      else{
+        layoutRect(0, 15, 12, 50, false);
+        layoutRect(36, 20, 12, 30, false);
+        layoutRect(72, 30, 12, 20, false);
+        layoutRect(18, 68, 40, 12, false);
+        layoutRect(62, 68, 40, 12, false);
+        layoutRect(108, 30, 12, 35, false);
+      }
+    }
+    
+    
+    if (this.products.size() == 2) {
+      fill(this.products.get(0).shade);
+      if(this.slot<4){
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, false);  //a
+        layoutRect(36, 30, 12, 30, false); //b
+        fill(this.products.get(1).shade);
+        layoutRect(72, 30, 12, 20, false); //f
+        fill(this.products.get(0).shade);
+        layoutRect(18, 0, 40, 12, false);  //c
+        fill(this.products.get(1).shade);
+        layoutRect(62, 0, 40, 12, false);  //d
+        layoutRect(108, 15, 12, 35, false);//e
+       }
+  
+      else{
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, false);  //a
+        layoutRect(36, 20, 12, 30, false); //b
+        fill(this.products.get(1).shade);
+        layoutRect(72, 30, 12, 20, false); //f
+        fill(this.products.get(0).shade);
+        layoutRect(18, 68, 40, 12, false); //c
+        fill(this.products.get(1).shade);
+        layoutRect(62, 68, 40, 12, false); //d
+        layoutRect(108, 30, 12, 35, false);//e
+      }
+    }
+    
+    
+    if (this.products.size() == 3) {
+      if(this.slot<4){
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, false);  //a
+        layoutRect(36, 30, 12, 30, false); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 0, 40, 12, false);  //c
+        layoutRect(62, 0, 40, 12, false);  //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 15, 12, 35, false);//e
+        layoutRect(72, 30, 12, 20, false); //f
+        
+       }
+  
+      else{
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, false);  //a
+        layoutRect(36, 20, 12, 30, false); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 68, 40, 12, false); //c
+        layoutRect(62, 68, 40, 12, false); //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 30, 12, 35, false);//e
+        layoutRect(72, 30, 12, 20, false); //f
+      }
+    }
+    
+    if (this.products.size() == 4) {
+      if(this.slot<4){
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, false);  //a
+        layoutRect(72, 30, 12, 20, false); //f
+        fill(this.products.get(1).shade);
+        layoutRect(36, 30, 12, 30, false); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 0, 40, 12, false);  //c
+        layoutRect(62, 0, 40, 12, false);  //d
+        fill(this.products.get(3).shade);
+        layoutRect(108, 15, 12, 35, false);//e
+        
+        
+       }
+  
+      else{
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, false);  //a
+        layoutRect(72, 30, 12, 20, false); //f
+        fill(this.products.get(1).shade);
+        layoutRect(36, 20, 12, 30, false); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 68, 40, 12, false); //c
+        layoutRect(62, 68, 40, 12, false); //d
+        fill(this.products.get(3).shade);
+        layoutRect(108, 30, 12, 35, false);//e
+        
+      }
+    }
+    
+    if (this.products.size() == 5) {
+      if(this.slot<4){
+        fill(this.products.get(4).shade);
+        layoutRect(0, 15, 12, 50, false);  //a
+        fill(this.products.get(0).shade);
+        layoutRect(36, 30, 12, 30, false); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 0, 40, 12, false);  //c
+        fill(this.products.get(2).shade);
+        layoutRect(62, 0, 40, 12, false);  //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 15, 12, 35, false);//e
+        fill(this.products.get(3).shade);
+        layoutRect(72, 30, 12, 20, false); //f
+        
+       }
+  
+      else{
+        fill(this.products.get(4).shade);
+        layoutRect(0, 15, 12, 50, false);  //a
+        fill(this.products.get(0).shade);
+        layoutRect(36, 20, 12, 30, false); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 68, 40, 12, false); //c
+        fill(this.products.get(2).shade);
+        layoutRect(62, 68, 40, 12, false); //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 30, 12, 35, false);//e
+        fill(this.products.get(3).shade);
+        layoutRect(72, 30, 12, 20, false); //f
+      }
+    }
+    
+    if (this.products.size() == 6) {
+      if(this.slot<4){
+        fill(this.products.get(4).shade);
+        layoutRect(0, 15, 12, 50, false);  //a
+        fill(this.products.get(0).shade);
+        layoutRect(36, 30, 12, 30, false); //b
+        fill(this.products.get(5).shade);
+        layoutRect(18, 0, 40, 12, false);  //c
+        fill(this.products.get(2).shade);
+        layoutRect(62, 0, 40, 12, false);  //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 15, 12, 35, false);//e
+        fill(this.products.get(3).shade);
+        layoutRect(72, 30, 12, 20, false); //f
+        
+       }
+  
+      else{
+        fill(this.products.get(4).shade);
+        layoutRect(0, 15, 12, 50, false);  //a
+        fill(this.products.get(0).shade);
+        layoutRect(36, 20, 12, 30, false); //b
+        fill(this.products.get(5).shade);
+        layoutRect(18, 68, 40, 12, false); //c
+        fill(this.products.get(2).shade);
+        layoutRect(62, 68, 40, 12, false); //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 30, 12, 35, false);//e
+        fill(this.products.get(3).shade);
+        layoutRect(72, 30, 12, 20, false); //f
+      }
+    }
+    
+  } //End of drawPeroductsSmall
+  
+  
+  void drawProductsMedium() {
+    stroke(150, 75, 0);
+    strokeWeight(6);
+    if (this.products.size() == 1) {
+      fill(this.products.get(0).shade);
+      if (this.slot < 4) {
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 30*scaleY*2.5);
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);
+      }
+  
+      else {
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 20*scaleY), 12*scaleX*2.5, 30*scaleY*2.5);
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);
+      }
+    }
+    
+    
+    if (this.products.size() == 2) {
+      fill(this.products.get(0).shade);
+      if (this.slot < 4) {
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);  //a
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 30*scaleY*2.5); //b
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5); //f
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);  //c
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);  //d
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);//e
+      }
+  
+      else {
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);  //a
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 20*scaleY), 12*scaleX*2.5, 30*scaleY*2.5); //b
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5); //f
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5); //c
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5); //d
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);//e
+      }
+    }
+    
+    
+    if (this.products.size() == 3) {
+      if (this.slot < 4) {
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);  //a
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 30*scaleY*2.5); //b
+        fill(this.products.get(2).shade);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);  //c
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);  //d
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);//e
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5); //f
+      }
+  
+      else {
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);  //a
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 20*scaleY), 12*scaleX*2.5, 30*scaleY*2.5); //b
+        fill(this.products.get(2).shade);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5); //c
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5); //d
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);//e
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5); //f
+      }
+    }
+    
+    if (this.products.size() == 4) {
+      if (this.slot < 4) {
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);  //a
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5); //f
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 30*scaleY*2.5); //b
+        fill(this.products.get(2).shade);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);  //c
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);  //d
+        fill(this.products.get(3).shade);
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);//e
+      }
+  
+      else {
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);  //a
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5); //f
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 20*scaleY), 12*scaleX*2.5, 30*scaleY*2.5); //b
+        fill(this.products.get(2).shade);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5); //c
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5); //d
+        fill(this.products.get(3).shade);
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);//e
+      }
+    }
+        
+    if (this.products.size() == 5) {
+      if (this.slot < 4) {
+        fill(this.products.get(4).shade);
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);  //a
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 30*scaleY*2.5); //b
+        fill(this.products.get(2).shade);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);  //c
+        fill(this.products.get(2).shade);
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);  //d
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);//e
+        fill(this.products.get(3).shade);
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5); //f
+      }
+  
+      else {
+        fill(this.products.get(4).shade);
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);  //a
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 20*scaleY), 12*scaleX*2.5, 30*scaleY*2.5); //b
+        fill(this.products.get(2).shade);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5); //c
+        fill(this.products.get(2).shade);
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5); //d
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);//e
+        fill(this.products.get(3).shade);
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5); //f
+      }
+    }
+    
+    if (this.products.size() == 6) {
+      if (this.slot < 4) {
+        fill(this.products.get(4).shade);
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);  //a
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 30*scaleY*2.5); //b
+        fill(this.products.get(5).shade);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);  //c
+        fill(this.products.get(2).shade);
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 0*scaleY), 40*scaleX*2.5, 12*scaleY*2.5);  //d
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);//e
+        fill(this.products.get(3).shade);
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5); //f
+      }
+  
+      else {
+        fill(this.products.get(4).shade);
+        rect(wooshInX(this.x + 0*scaleX), wooshInY(this.y + 15*scaleY), 12*scaleX*2.5, 50*scaleY*2.5);  //a
+        fill(this.products.get(0).shade);
+        rect(wooshInX(this.x + 36*scaleX), wooshInY(this.y + 20*scaleY), 12*scaleX*2.5, 30*scaleY*2.5); //b
+        fill(this.products.get(5).shade);
+        rect(wooshInX(this.x + 18*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5); //c
+        fill(this.products.get(2).shade);
+        rect(wooshInX(this.x + 62*scaleX), wooshInY(this.y + 68*scaleY), 40*scaleX*2.5, 12*scaleY*2.5); //d
+        fill(this.products.get(1).shade);
+        rect(wooshInX(this.x + 108*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 35*scaleY*2.5);//e
+        fill(this.products.get(3).shade);
+        rect(wooshInX(this.x + 72*scaleX), wooshInY(this.y + 30*scaleY), 12*scaleX*2.5, 20*scaleY*2.5); //f
+      }
+    }
+    
+  } //End of drawProductsMedium
+  
+  
+  
+  
+  
+  void drawProductsBig() {
+    stroke(150,75,0);
+    strokeWeight(9);
+    
+    if (this.products.size() == 1) {
+      fill(this.products.get(0).shade);
+      if(this.slot<4){
+        layoutRect(0, 15, 12, 50, true);
+        layoutRect(36, 30, 12, 30, true);
+        layoutRect(72, 30, 12, 20, true);
+        layoutRect(18, 0, 40, 12, true);
+        layoutRect(62, 0, 40, 12, true);
+        layoutRect(108, 15, 12, 35, true);
+       }
+  
+      else{
+        layoutRect(0, 15, 12, 50, true);
+        layoutRect(36, 20, 12, 30, true);
+        layoutRect(72, 30, 12, 20, true);
+        layoutRect(18, 68, 40, 12, true);
+        layoutRect(62, 68, 40, 12, true);
+        layoutRect(108, 30, 12, 35, true);
+      }
+    }
+    
+    
+    if (this.products.size() == 2) {
+      fill(this.products.get(0).shade);
+      if(this.slot<4){
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, true);  //a
+        layoutRect(36, 30, 12, 30, true); //b
+        fill(this.products.get(1).shade);
+        layoutRect(72, 30, 12, 20, true); //f
+        fill(this.products.get(0).shade);
+        layoutRect(18, 0, 40, 12, true);  //c
+        fill(this.products.get(1).shade);
+        layoutRect(62, 0, 40, 12, true);  //d
+        layoutRect(108, 15, 12, 35, true);//e
+       }
+  
+      else{
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, true);  //a
+        layoutRect(36, 20, 12, 30, true); //b
+        fill(this.products.get(1).shade);
+        layoutRect(72, 30, 12, 20, true); //f
+        fill(this.products.get(0).shade);
+        layoutRect(18, 68, 40, 12, true); //c
+        fill(this.products.get(1).shade);
+        layoutRect(62, 68, 40, 12, true); //d
+        layoutRect(108, 30, 12, 35, true);//e
+      }
+    }
+    
+    
+    if (this.products.size() == 3) {
+      if(this.slot<4){
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, true);  //a
+        layoutRect(36, 30, 12, 30, true); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 0, 40, 12, true);  //c
+        layoutRect(62, 0, 40, 12, true);  //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 15, 12, 35, true);//e
+        layoutRect(72, 30, 12, 20, true); //f
+        
+       }
+  
+      else{
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, true);  //a
+        layoutRect(36, 20, 12, 30, true); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 68, 40, 12, true); //c
+        layoutRect(62, 68, 40, 12, true); //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 30, 12, 35, true);//e
+        layoutRect(72, 30, 12, 20, true); //f
+      }
+    }
+    
+    if (this.products.size() == 4) {
+      if(this.slot<4){
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, true);  //a
+        layoutRect(72, 30, 12, 20, true); //f
+        fill(this.products.get(1).shade);
+        layoutRect(36, 30, 12, 30, true); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 0, 40, 12, true);  //c
+        layoutRect(62, 0, 40, 12, true);  //d
+        fill(this.products.get(3).shade);
+        layoutRect(108, 15, 12, 35, true);//e
+        
+        
+       }
+  
+      else{
+        fill(this.products.get(0).shade);
+        layoutRect(0, 15, 12, 50, true);  //a
+        layoutRect(72, 30, 12, 20, true); //f
+        fill(this.products.get(1).shade);
+        layoutRect(36, 20, 12, 30, true); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 68, 40, 12, true); //c
+        layoutRect(62, 68, 40, 12, true); //d
+        fill(this.products.get(3).shade);
+        layoutRect(108, 30, 12, 35, true);//e
+        
+      }
+    }
+    
+    if (this.products.size() == 5) {
+      if(this.slot<4){
+        fill(this.products.get(4).shade);
+        layoutRect(0, 15, 12, 50, true);  //a
+        fill(this.products.get(0).shade);
+        layoutRect(36, 30, 12, 30, true); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 0, 40, 12, true);  //c
+        fill(this.products.get(2).shade);
+        layoutRect(62, 0, 40, 12, true);  //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 15, 12, 35, true);//e
+        fill(this.products.get(3).shade);
+        layoutRect(72, 30, 12, 20, true); //f
+        
+       }
+  
+      else{
+        fill(this.products.get(4).shade);
+        layoutRect(0, 15, 12, 50, true);  //a
+        fill(this.products.get(0).shade);
+        layoutRect(36, 20, 12, 30, true); //b
+        fill(this.products.get(2).shade);
+        layoutRect(18, 68, 40, 12, true); //c
+        fill(this.products.get(2).shade);
+        layoutRect(62, 68, 40, 12, true); //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 30, 12, 35, true);//e
+        fill(this.products.get(3).shade);
+        layoutRect(72, 30, 12, 20, true); //f
+      }
+    }
+    
+    if (this.products.size() == 6) {
+      if(this.slot<4){
+        fill(this.products.get(4).shade);
+        layoutRect(0, 15, 12, 50, true);  //a
+        fill(this.products.get(0).shade);
+        layoutRect(36, 30, 12, 30, true); //b
+        fill(this.products.get(5).shade);
+        layoutRect(18, 0, 40, 12, true);  //c
+        fill(this.products.get(2).shade);
+        layoutRect(62, 0, 40, 12, true);  //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 15, 12, 35, true);//e
+        fill(this.products.get(3).shade);
+        layoutRect(72, 30, 12, 20, true); //f
+        
+       }
+  
+      else{
+        fill(this.products.get(4).shade);
+        layoutRect(0, 15, 12, 50, true);  //a
+        fill(this.products.get(0).shade);
+        layoutRect(36, 20, 12, 30, true); //b
+        fill(this.products.get(5).shade);
+        layoutRect(18, 68, 40, 12, true); //c
+        fill(this.products.get(2).shade);
+        layoutRect(62, 68, 40, 12, true); //d
+        fill(this.products.get(1).shade);
+        layoutRect(108, 30, 12, 35, true);//e
+        fill(this.products.get(3).shade);
+        layoutRect(72, 30, 12, 20, true); //f
+      }
+    }
+    
+  } //End of drawProductsBig
+  
+  
+  void layoutRect(float rx, float ry, float rw, float rh, boolean zoomed){
+    if (zoomed){
+     rect(zoomInX(this.x+rx*scaleX), zoomInY(this.y+ry*scaleY), rw*scaleX*4, rh*scaleY*4); 
+    }
+     
+    else{
       rect(this.x+rx*scaleX, this.y+ry*scaleY, rw*scaleX, rh*scaleY); 
-   
-     
-     
-   }
+    }
     
     
-  }
+  }  //End of layoutRect
   
   
-}
+  
+  
+} //End of class

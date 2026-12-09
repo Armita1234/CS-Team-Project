@@ -79,6 +79,7 @@ public void complete_click(GButton source, GEvent event) { //_CODE_:complete:402
     return;
   }
   
+
   createProductOpen = false; 
   hideProductMenu(); //Closes the window & GUI after creating a product
   int[] sliderValues = {

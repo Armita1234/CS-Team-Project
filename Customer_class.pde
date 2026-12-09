@@ -47,7 +47,7 @@ class Customer {
     this.x = eks;
     this.y = why;
     this.vel = new PVector(0,0);
-    this.speed = random(0.4,0.7);
+    this.speed = random(0.4,0.7); 
     this.destinations = new ArrayList<PVector>();
     
     this.timeLeft = round(random(6000,7200)); //Number of frames they have, corresponds to 100-120 seconds
@@ -513,7 +513,7 @@ class Customer {
   
   void move() {
     
-    if (this.destinations.size() > 0 && dist(this.x,this.y,this.destinations.get(0).x,this.destinations.get(0).y) < 1) {  //We've arrived at the destination at index 0
+    if (this.destinations.size() > 0 && dist(this.x,this.y,this.destinations.get(0).x,this.destinations.get(0).y) < 0.8) {  //We've arrived at the destination at index 0
       
       oldDest = this.destinations.get(0);
       this.destinations.remove(oldDest);

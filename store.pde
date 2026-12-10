@@ -424,6 +424,12 @@ class Store {
     text("Net Profit: $" + nf(netProfit, 0, 2), width - 235, 135);
   
     line(width - 235, 155, width - 15, 155);
+    
+    if (red(this.branding)+blue(this.branding)+green(this.branding) > 390) {
+      fill(0);
+      stroke(0);
+      rect(810,200,150,300);
+    }
   
     textSize(17);
     text("PRODUCT INFORMATION", width - 235, 185);

@@ -434,15 +434,15 @@ class Store {
     textSize(17);
     text("PRODUCT INFORMATION", width - 235, 185);
   
-    textSize(9);
+    textSize(12);
   
     for (int i = 0; i < numberOfProducts; i++) {
       int productY = 210 + i * 40;
       
       fill(this.products.get(i).shade);
       text(productNames[i], width - 235, productY);
-      text("Stock: " + stock[i] + "   Sold: " + quantitySold[i], width - 235, productY + 10);
-      text("Profit per item: $" + nf(salePrices[i] - purchaseCosts[i], 0, 2), width - 235, productY + 20);
+      text("Stock: " + stock[i] + "   Sold: " + quantitySold[i], width - 235, productY + 12);
+      text("Profit per item: $" + nf(salePrices[i] - purchaseCosts[i], 0, 2), width - 235, productY + 24);
     }
   }
   

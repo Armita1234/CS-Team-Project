@@ -81,8 +81,11 @@ class Customer {
           indexOfHighestRemainingScore = j;
         }
       }
-      scores[indexOfHighestRemainingScore] = 0; //Essentially removes it from the array
-      this.preferences.add(allStores[indexOfHighestRemainingScore]);
+      
+      if (indexOfHighestRemainingScore != -1) { //Prevents trying to access array -1
+        scores[indexOfHighestRemainingScore] = 0; //Essentially removes it from the array
+        this.preferences.add(allStores[indexOfHighestRemainingScore]);
+      }
     }
     
     //Set an initial destination and velocity to the mouth of the first store

@@ -295,6 +295,13 @@ public void resetButton_click(GButton source, GEvent event) { //_CODE_:resetButt
   allCustomers.clear(); //Just removes all the customers
 } //_CODE_:resetButton:962535:
 
+public void removeButton_click(GButton source, GEvent event) { //_CODE_:removeButton:692019:
+    int storeNum = storeDropList.getSelectedIndex();
+    if (storeNum >= 0 && storeNum < allStores.length) {
+      clearStore(allStores[storeNum]);
+    }
+} //_CODE_:removeButton:692019:
+
 
 
 // Create all the GUI controls. 
@@ -550,6 +557,10 @@ public void createGUI(){
   resetButton.setText("Remove Customers");
   resetButton.setLocalColorScheme(GCScheme.RED_SCHEME);
   resetButton.addEventHandler(this, "resetButton_click");
+  removeButton = new GButton(this, 750, 45, 200, 30);
+  removeButton.setText("Remove Products from Store");
+  removeButton.setLocalColorScheme(GCScheme.RED_SCHEME);
+  removeButton.addEventHandler(this, "removeButton_click");
 }
 
 // Variable declarations 
@@ -602,3 +613,4 @@ GButton artsDemo;
 GButton healthDemo; 
 GLabel demoLabel; 
 GButton resetButton; 
+GButton removeButton; 

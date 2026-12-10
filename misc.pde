@@ -147,15 +147,37 @@ void fillStores() {
   
 }
 
-
+void clearStore(Store s) {
+  if (s == null) { //Failsafe
+    return;
+  }
+  
+  s.products.clear(); //Clears the selected store's products
+  s.numberOfProducts = 0; //Resets product counter to 0
+  
+  for (int i = 0; i < 7; i++) { //Resetting products
+    s.productNames[i] = null;
+    s.purchaseCosts[i] = 0;
+    s.salePrices[i] = 0;
+    s.stock[i] = 0;
+    s.quantitySold[i] = 0;
+  }
+  
+  for(int i = 0; i < s.niches.length; i++) { //Removes niches
+    s.niches[i] = 0;
+  }
+}
 
 //GUI Commands
+  
+  //GUI commands below show different windows
 void showProductMenu() {
   nameField.setVisible(true);
   costField.setVisible(true);
   priceField.setVisible(true);
   stockField.setVisible(true);
   complete.setVisible(true);
+  removeButton.setVisible(true);
   
   techSlider.setVisible(true);
   entertainmentSlider.setVisible(true);
@@ -185,6 +207,7 @@ void hideProductMenu() {
   priceField.setVisible(false);
   stockField.setVisible(false);
   complete.setVisible(false);
+  removeButton.setVisible(false);
   
   techSlider.setVisible(false);
   entertainmentSlider.setVisible(false);

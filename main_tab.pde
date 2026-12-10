@@ -14,7 +14,7 @@ Store openStore;
 boolean createProductOpen = false;
 boolean guiPage2 = false;
 
-color[] allColours = {color(227, 66, 52), color(0, 47, 167), color(154, 185, 60), color(112, 41, 99), color(54, 156, 166), color(198, 134, 42), color(94, 83, 86), color(128, 214, 185)};
+color[] allColours = {color(227, 66, 52), color(0, 47, 167), color(154, 185, 60), color(112, 41, 99), color(54, 156, 166), color(198, 134, 42), color(94, 83, 86), color(20, 20, 20)};
 
 ArrayList<Customer> allCustomers = new ArrayList<Customer>();
 PVector[] storeCorners = {new PVector(10,10), new PVector(130,10), new PVector(250,10), new PVector(370,10), new PVector(10,210), new PVector(130,210), new PVector(250,210), new PVector(370,210)};
@@ -149,6 +149,7 @@ void draw() {
     for (int i = 0; i < allStores.length; i++) {
       allStores[i].drawStores();
     }    
+    fill(0);
      textSize(15);
      text("Your Store", 465, 93); 
     //Draw all customers

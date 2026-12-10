@@ -46,26 +46,15 @@ void setup() {
     hideGUIMenu2();
   }
 
-  for (int i = 0; i < 8; i++) {
-    int col = i % 4;
-    int row = i / 4;
 
-    float storeX = col * 187.5;
-    float storeY = row * 350;
-
-    allStores[i] = new Store( "Store " + (i + 1), storeX, storeY, i, i == 2, 1, 2, 3, 4, 5, 6, 7);
-  }    
+  //Create stores
+  createStores();
+  fillStores();
   
-  //println(allStores[0].patches[0].x);
-  //println(allStores[0].scaleX);
-  println(storeDropList.getSelectedIndex());
+  
 }
 
 void draw() {
-  if (storeOpen)
-    println(openStore.slot);
-  else
-    println("No store open");
   
   //Customer stuff
   if (allCustomers.size() < round(20*popularitySlider.getValueF())) {

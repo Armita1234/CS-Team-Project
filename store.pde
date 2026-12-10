@@ -414,7 +414,7 @@ class Store {
     fill(0);
     textAlign(LEFT);
     textSize(20);
-    text("STORE FINANCES", width - 235, 35);
+    text(this.name+" Finances", width - 235, 35);
   
     calculateNetProfit();
     
@@ -428,14 +428,15 @@ class Store {
     textSize(17);
     text("PRODUCT INFORMATION", width - 235, 185);
   
-    textSize(12);
+    textSize(9);
   
     for (int i = 0; i < numberOfProducts; i++) {
-      int productY = 220 + i * 38;
-  
+      int productY = 210 + i * 40;
+      
+      fill(this.products.get(i).shade);
       text(productNames[i], width - 235, productY);
-      text("Stock: " + stock[i] + "   Sold: " + quantitySold[i], width - 235, productY + 15);
-      text("Profit per item: $" + nf(salePrices[i] - purchaseCosts[i], 0, 2), width - 235, productY + 30);
+      text("Stock: " + stock[i] + "   Sold: " + quantitySold[i], width - 235, productY + 10);
+      text("Profit per item: $" + nf(salePrices[i] - purchaseCosts[i], 0, 2), width - 235, productY + 20);
     }
   }
   

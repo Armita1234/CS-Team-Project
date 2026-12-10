@@ -149,6 +149,7 @@ void draw() {
     for (int i = 0; i < allStores.length; i++) {
       allStores[i].drawStores();
     }    
+    fill(0);
      textSize(15);
      text("Your Store", 465, 93); 
     //Draw all customers
